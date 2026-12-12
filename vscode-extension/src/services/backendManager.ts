@@ -71,7 +71,7 @@ export const TRUSTED_RELEASE_ARTIFACTS: Record<string, PlatformArtifactSpec> = {
   "win32-x64": {
     targetId: "win32-x64",
     filename: "ai-terminal-backend-win32-x64.exe",
-    sha256: "UNPUBLISHED_PLACEHOLDER_WIN32_X64_SHA256",
+    sha256: "AC0D3AA20F7B9C25A55595325B42D711B043D196DEAEC311F3501EE6AA2C3057",
     version: BACKEND_VERSION,
   },
   "linux-x64": {
