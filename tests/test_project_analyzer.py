@@ -228,7 +228,7 @@ dev_dependencies:
 # 9. .NET Project Analysis
 # ------------------------------------------------------------------------------
 def test_dotnet_project_analysis(analyzer, tmp_path):
-    """Verifies .NET .csproj target framework and package references."""
+    """Verifies .NET .csproj target framework, package references, and .sln parsing."""
     csproj = tmp_path / "OrderProcessing.csproj"
     csproj.write_text(
         """
@@ -245,10 +245,63 @@ def test_dotnet_project_analysis(analyzer, tmp_path):
         encoding="utf-8",
     )
 
+    sln = tmp_path / "OrderProcessing.sln"
+    sln.write_text(
+        """
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OrderProcessing", "OrderProcessing.csproj", "{8F1F54B9-1111-2222-3333-444455556666}"
+EndProject
+        """,
+        encoding="utf-8",
+    )
+
     result = analyzer.analyze(tmp_path)
     assert result.build_configuration.get("dotnet_target_framework") == "net8.0"
     assert any("Newtonsoft.Json" in d for d in result.dependencies)
     assert any("Serilog.AspNetCore" in d for d in result.dependencies)
+    assert any("OrderProcessing" in p for p in result.build_configuration.get("solution_projects", []))
+
+
+# ------------------------------------------------------------------------------
+# 9b. C / C++ Project Analysis (CMake, Make, Meson)
+# ------------------------------------------------------------------------------
+def test_cpp_project_analysis(analyzer, tmp_path):
+    """Verifies CMakeLists.txt, Makefile, and meson.build target parsing."""
+    (tmp_path / "CMakeLists.txt").write_text(
+        """
+cmake_minimum_required(VERSION 3.15)
+project(CoreEngine)
+add_executable(engine_bin main.cpp engine.cpp)
+        """,
+        encoding="utf-8",
+    )
+    (tmp_path / "Makefile").write_text(
+        """
+all: engine_bin
+
+engine_bin: main.o
+\tgcc -o engine_bin main.o
+
+clean:
+\trm -f *.o engine_bin
+        """,
+        encoding="utf-8",
+    )
+    (tmp_path / "meson.build").write_text(
+        """
+project('sub_engine', 'cpp')
+executable('sub_bin', 'sub.cpp')
+        """,
+        encoding="utf-8",
+    )
+
+    result = analyzer.analyze(tmp_path)
+    build_cfg = result.build_configuration
+    assert build_cfg.get("cmake_project") == "CoreEngine"
+    assert "engine_bin" in build_cfg.get("cmake_targets", [])
+    assert "clean" in build_cfg.get("make_targets", [])
+    assert build_cfg.get("meson_project") == "sub_engine"
+    assert "sub_bin" in build_cfg.get("meson_targets", [])
 
 
 # ------------------------------------------------------------------------------

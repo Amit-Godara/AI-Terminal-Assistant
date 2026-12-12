@@ -14,40 +14,44 @@ Natural Language Input
 → Command History
 """
 
+from __future__ import annotations
+
 import argparse
 import logging
 import os
 from pathlib import Path
 import sys
-from typing import Any, Dict, List, Optional, Tuple
+from typing import TYPE_CHECKING, Any, Dict, List, Optional, Tuple
 
 # Add project root to sys.path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import config
-from core.preprocessor import TextPreprocessor
-from core.intent_classifier import IntentClassifier
-from core.entity_extractor import EntityExtractor, EntityExtractionResult
-from core.semantic_engine import SemanticEngine, HybridPrediction
-from core.command_generator import (
-    CommandGenerator,
-    CommandOperation,
-    OperationType,
-    RiskLevel,
-    GenerationStatus,
-)
-from core.command_validator import (
-    CommandValidator,
-    ValidationResult,
-    ValidationStatus,
-)
-from core.executor import (
-    CommandExecutor,
-    ExecutionResult,
-    ExecutionStatus,
-)
-from utils.terminal_ui import TerminalUI
-from utils.history import HistoryManager
+
+if TYPE_CHECKING:
+    from core.preprocessor import TextPreprocessor
+    from core.intent_classifier import IntentClassifier
+    from core.entity_extractor import EntityExtractor, EntityExtractionResult
+    from core.semantic_engine import SemanticEngine, HybridPrediction
+    from core.command_generator import (
+        CommandGenerator,
+        CommandOperation,
+        OperationType,
+        RiskLevel,
+        GenerationStatus,
+    )
+    from core.command_validator import (
+        CommandValidator,
+        ValidationResult,
+        ValidationStatus,
+    )
+    from core.executor import (
+        CommandExecutor,
+        ExecutionResult,
+        ExecutionStatus,
+    )
+    from utils.terminal_ui import TerminalUI
+    from utils.history import HistoryManager
 
 logging.basicConfig(
     level=getattr(logging, config.LOG_LEVEL, logging.INFO),
@@ -67,6 +71,16 @@ class AITerminalAssistant:
         history_file_path: Optional[Path] = None,
     ) -> None:
         """Initializes all components once and stores them for reuse."""
+        from core.preprocessor import TextPreprocessor
+        from core.intent_classifier import IntentClassifier
+        from core.entity_extractor import EntityExtractor
+        from core.semantic_engine import SemanticEngine
+        from core.command_generator import CommandGenerator
+        from core.command_validator import CommandValidator
+        from core.executor import CommandExecutor
+        from utils.terminal_ui import TerminalUI
+        from utils.history import HistoryManager
+
         self.workspace_dir = (workspace_dir or config.WORKSPACE_DIR).resolve()
         self.workspace_dir.mkdir(parents=True, exist_ok=True)
         self.safe_mode = safe_mode
@@ -143,6 +157,8 @@ class AITerminalAssistant:
         if not clean_query:
             self.ui.show_warning("Empty command instruction received.")
             return None, None, None
+
+        from core.command_generator import GenerationStatus, OperationType
 
         self.ui.show_query_header(clean_query)
 
@@ -327,7 +343,24 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="AI Terminal Assistant - Windows PowerShell Assistant")
     parser.add_argument("--query", "-q", type=str, help="Single query to process and exit")
     parser.add_argument("--workspace", "-w", type=str, help="Custom workspace directory")
+    parser.add_argument("--copilot", action="store_true", help="Launch Phase 14 Project-Aware Interactive Copilot")
+    parser.add_argument("--project", "-p", type=str, help="Project directory for Interactive Copilot or API mode")
+    parser.add_argument("--api", action="store_true", help="Launch Phase 15 Local-Only FastAPI Service")
+    parser.add_argument("--port", type=int, default=8765, help="Port for Local FastAPI Service (default: 8765)")
+    parser.add_argument("--host", type=str, default="127.0.0.1", help="Bind host for Local API (localhost only)")
     args = parser.parse_args()
+
+    if args.api:
+        from api.main import run_api_server
+        run_api_server(host=args.host, port=args.port, initial_project_root=args.project)
+        return
+
+    if args.copilot or args.project:
+        from core.interactive_terminal import InteractiveTerminal
+        proj_root = args.project or os.getcwd()
+        copilot = InteractiveTerminal(initial_project_root=proj_root)
+        copilot.run()
+        return
 
     custom_ws = Path(args.workspace).resolve() if args.workspace else None
     assistant = AITerminalAssistant(workspace_dir=custom_ws)

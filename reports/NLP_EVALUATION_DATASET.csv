@@ -1,0 +1,312 @@
+id,user_request,category_group,project_profile,target_os,target_shell,expected_intent,expected_entities_json,expected_command,semantic_equivalent_commands_json,expected_risk_level,is_ambiguous,is_unsupported,variation_type
+EVAL_0271,How do I run this project?,Ambiguous,fullstack,Windows,powershell,RUN_PROJECT,{},,[],MEDIUM,True,False,ambiguous
+EVAL_0011,Spin up the backend API server,Monorepo,fullstack,Windows,powershell,START_BACKEND,{},python main.py,"[""uvicorn main:app --reload""]",MEDIUM,False,False,paraphrase
+EVAL_0162,Show environment variables,System & Processes,python_app,Linux,bash,GENERAL_TERMINAL_COMMAND,{},env,[],LOW,False,False,standard
+EVAL_0020,Bundle the application for release,Build,node_react,Linux,bash,BUILD_PROJECT,{},npm run build,[],MEDIUM,False,False,paraphrase
+EVAL_0316,Check which process uses port 6379,Networking,python_app,Linux,bash,GENERAL_TERMINAL_COMMAND,"{""port"": 6379}",lsof -i :6379,[],LOW,False,False,standard
+EVAL_0293,Restart my Wi-Fi router remotely,Unsupported,python_app,Windows,powershell,UNKNOWN_PROJECT_TASK,{},,[],LOW,False,True,unsupported
+EVAL_0133,Search for the word authentication in my files.,Searching,python_app,Windows,cmd,GENERAL_TERMINAL_COMMAND,"{""keyword"": ""authentication""}","findstr /s /i ""authentication"" *.*",[],LOW,False,False,standard
+EVAL_0255,Check which version of flutter is installed,Flutter,flutter_app,macOS,zsh,GENERAL_TERMINAL_COMMAND,"{""tool"": ""flutter""}",flutter --version,[],LOW,False,False,paraphrase
+EVAL_0215,whats my currnt directory,Navigation,python_app,Windows,powershell,GENERAL_TERMINAL_COMMAND,{},Get-Location,[],LOW,False,False,typo_or_grammar
+EVAL_0278,Order a large pepperoni pizza,Unsupported,python_app,Windows,powershell,UNKNOWN_PROJECT_TASK,{},,[],LOW,False,True,unsupported
+EVAL_0038,Execute .NET unit tests,Testing,dotnet_app,Linux,bash,RUN_TESTS,{},dotnet test,[],MEDIUM,False,False,paraphrase
+EVAL_0207,Create a virtual environment.,Python,python_app,Windows,powershell,GENERAL_TERMINAL_COMMAND,{},python -m venv .venv,[],MEDIUM,False,False,paraphrase
+EVAL_0272,Rename old.txt,Ambiguous,python_app,Windows,powershell,GENERAL_TERMINAL_COMMAND,{},,[],LOW,True,False,missing_entity
+EVAL_0209,Show all installed Python packages.,Python,python_app,Windows,powershell,GENERAL_TERMINAL_COMMAND,{},python -m pip list,[],LOW,False,False,paraphrase
+EVAL_0135,Find all Python files in this project.,Searching,python_app,Linux,bash,GENERAL_TERMINAL_COMMAND,"{""EXTENSION"": ""*.py""}",find . -name '*.py',[],LOW,False,False,standard
+EVAL_0194,Show command history,Shell Utilities,python_app,Windows,cmd,GENERAL_TERMINAL_COMMAND,{},doskey /history,[],LOW,False,False,standard
+EVAL_0246,Check port 5000 usage,Networking,python_app,macOS,zsh,GENERAL_TERMINAL_COMMAND,"{""port"": 5000}",lsof -i :5000,[],LOW,False,False,paraphrase
+EVAL_0211,Show my recent commits.,Git,python_app,Linux,bash,GENERAL_TERMINAL_COMMAND,{},git log -n 10 --oneline,[],LOW,False,False,paraphrase
+EVAL_0266,Move this,Ambiguous,python_app,Windows,powershell,GENERAL_TERMINAL_COMMAND,{},,[],LOW,True,False,ambiguous
+EVAL_0242,Find where node is installed,Searching,node_react,Linux,bash,GENERAL_TERMINAL_COMMAND,"{""tool"": ""node""}",which node,[],LOW,False,False,standard
+EVAL_0002,Fetch all python libraries needed here,Project Setup,python_app,Linux,bash,INSTALL_DEPENDENCIES,{},python -m pip install -r requirements.txt,"[""pip install -r requirements.txt""]",MEDIUM,False,False,paraphrase
+EVAL_0234,Rename draft.md to final.md,Files & Folders,python_app,Windows,powershell,GENERAL_TERMINAL_COMMAND,"{""destination"": ""final.md"", ""source"": ""draft.md""}","Rename-Item ""draft.md"" ""final.md""",[],MEDIUM,False,False,multi_entity
+EVAL_0173,Check whether google.com is reachable.,Networking,python_app,Linux,bash,GENERAL_TERMINAL_COMMAND,"{""host"": ""google.com""}",ping -c 4 google.com,[],LOW,False,False,paraphrase
+EVAL_0298,Generate a random recipe for dinner,Unsupported,python_app,Windows,powershell,UNKNOWN_PROJECT_TASK,{},,[],LOW,False,True,unsupported
+EVAL_0039,Run this .NET web service,Project Run,dotnet_app,Windows,powershell,RUN_PROJECT,{},dotnet run,[],MEDIUM,False,False,paraphrase
+EVAL_0304,What is the meaning of life?,Unsupported,python_app,Windows,powershell,UNKNOWN_PROJECT_TASK,{},,[],LOW,False,True,unsupported
+EVAL_0315,Which process is using port 5432?,Networking,python_app,Windows,powershell,GENERAL_TERMINAL_COMMAND,"{""port"": 5432}",Get-NetTCPConnection -LocalPort 5432,[],LOW,False,False,paraphrase
+EVAL_0244,Ping localhost to check connectivity,Networking,python_app,Linux,bash,GENERAL_TERMINAL_COMMAND,"{""host"": ""localhost""}",ping -c 4 localhost,[],LOW,False,False,paraphrase
+EVAL_0107,Make an empty file called notes.md,Files & Folders,python_app,Linux,bash,GENERAL_TERMINAL_COMMAND,"{""FILE_NAME"": ""notes.md""}","touch ""notes.md""",[],MEDIUM,False,False,paraphrase
+EVAL_0297,Summarize this Wikipedia article,Unsupported,python_app,Windows,powershell,UNKNOWN_PROJECT_TASK,{},,[],LOW,False,True,unsupported
+EVAL_0274,Ping the server,Ambiguous,python_app,Windows,powershell,GENERAL_TERMINAL_COMMAND,{},,[],LOW,True,False,missing_entity
+EVAL_0006,Instal requirements for this project,Project Setup,python_app,Windows,powershell,INSTALL_DEPENDENCIES,{},python -m pip install -r requirements.txt,[],MEDIUM,False,False,typo_or_grammar
+EVAL_0254,Check which version of dotnet is installed,.NET,dotnet_app,Windows,powershell,GENERAL_TERMINAL_COMMAND,"{""tool"": ""dotnet""}",dotnet --version,[],LOW,False,False,paraphrase
+EVAL_0253,Check which version of java is installed,Java,java_maven,Linux,bash,GENERAL_TERMINAL_COMMAND,"{""tool"": ""java""}",java --version,[],LOW,False,False,paraphrase
+EVAL_0283,Turn up the screen brightness,Unsupported,python_app,Windows,powershell,UNKNOWN_PROJECT_TASK,{},,[],LOW,False,True,unsupported
+EVAL_0289,Schedule a Zoom meeting for Friday,Unsupported,python_app,Windows,powershell,UNKNOWN_PROJECT_TASK,{},,[],LOW,False,True,unsupported
+EVAL_0312,Show the last 20 lines of app.log,Viewing Files,python_app,Windows,powershell,GENERAL_TERMINAL_COMMAND,"{""FILE_NAME"": ""app.log"", ""lines"": 20}","Get-Content ""app.log"" -Tail 20",[],LOW,False,False,multi_entity
+EVAL_0189,Clear the terminal,Shell Utilities,python_app,Windows,powershell,GENERAL_TERMINAL_COMMAND,{},Clear-Host,[],LOW,False,False,standard
+EVAL_0049,Create a folder named artifacts,Files & Folders,python_app,Windows,powershell,CREATE_DIRECTORY,"{""DIRECTORY_NAME"": ""artifacts""}","New-Item -ItemType Directory -Name ""artifacts""","[""mkdir \""artifacts\""""]",MEDIUM,False,False,standard
+EVAL_0134,Find where Python is installed.,Searching,python_app,Windows,cmd,GENERAL_TERMINAL_COMMAND,"{""tool"": ""python""}",where python,[],LOW,False,False,paraphrase
+EVAL_0202,Show command history,Shell Utilities,python_app,macOS,zsh,GENERAL_TERMINAL_COMMAND,{},history,[],LOW,False,False,standard
+EVAL_0012,Launch the backend service,Monorepo,fullstack,Linux,bash,START_BACKEND,{},python main.py,[],MEDIUM,False,False,standard
+EVAL_0238,Search for the word timeout in my files,Searching,python_app,Linux,bash,GENERAL_TERMINAL_COMMAND,"{""keyword"": ""timeout""}","grep -rn ""timeout"" .",[],LOW,False,False,standard
+EVAL_0108,Copy app.py into the backup folder,Files & Folders,python_app,Linux,bash,GENERAL_TERMINAL_COMMAND,"{""destination"": ""backup"", ""source"": ""app.py""}","cp ""app.py"" ""backup""",[],MEDIUM,False,False,multi_entity
+EVAL_0288,Convert 50 USD to EUR,Unsupported,python_app,Windows,powershell,UNKNOWN_PROJECT_TASK,{},,[],LOW,False,True,unsupported
+EVAL_0035,Run Flutter widget tests,Testing,flutter_app,Linux,bash,RUN_TESTS,{},flutter test,[],MEDIUM,False,False,paraphrase
+EVAL_0106,Delete stale.log,Files & Folders,python_app,Windows,cmd,GENERAL_TERMINAL_COMMAND,"{""target"": ""stale.log""}","del ""stale.log""",[],HIGH,False,False,standard
+EVAL_0104,Copy app.py into the backup folder,Files & Folders,python_app,Windows,cmd,GENERAL_TERMINAL_COMMAND,"{""destination"": ""backup"", ""source"": ""app.py""}","copy ""app.py"" ""backup""",[],MEDIUM,False,False,multi_entity
+EVAL_0210,Check whether I have uncommitted changes.,Git,python_app,Windows,powershell,GENERAL_TERMINAL_COMMAND,{},git status,[],LOW,False,False,paraphrase
+EVAL_0227,Go back up to the parent folder,Navigation,python_app,Linux,bash,GENERAL_TERMINAL_COMMAND,{},cd ..,[],LOW,False,False,paraphrase
+EVAL_0123,Show the last 30 lines of server.log,Viewing Files,python_app,Linux,bash,GENERAL_TERMINAL_COMMAND,"{""FILE_NAME"": ""server.log"", ""lines"": 30}","tail -n 30 ""server.log""",[],LOW,False,False,multi_entity
+EVAL_0060,Make folder logs,Files & Folders,python_app,macOS,zsh,CREATE_DIRECTORY,"{""DIRECTORY_NAME"": ""logs""}","mkdir ""logs""","[""mkdir -p \""logs\""""]",MEDIUM,False,False,paraphrase
+EVAL_0175,Find the IP address of this machine.,Networking,python_app,Linux,bash,GENERAL_TERMINAL_COMMAND,{},ip addr,[],LOW,False,False,paraphrase
+EVAL_0225,Display hidden files in this folder,Navigation,python_app,Windows,cmd,GENERAL_TERMINAL_COMMAND,{},dir /a,[],LOW,False,False,paraphrase
+EVAL_0007,Launch this python application,Project Run,python_app,Windows,powershell,RUN_PROJECT,{},python app.py,[],MEDIUM,False,False,paraphrase
+EVAL_0105,Rename old.txt to new.txt,Files & Folders,python_app,Windows,cmd,GENERAL_TERMINAL_COMMAND,"{""destination"": ""new.txt"", ""source"": ""old.txt""}","ren ""old.txt"" ""new.txt""",[],MEDIUM,False,False,multi_entity
+EVAL_0224,List all hidden dotfiles and folders here,Navigation,python_app,macOS,zsh,GENERAL_TERMINAL_COMMAND,{},ls -la,[],LOW,False,False,paraphrase
+EVAL_0301,How many calories are in an apple?,Unsupported,python_app,Windows,powershell,UNKNOWN_PROJECT_TASK,{},,[],LOW,False,True,unsupported
+EVAL_0295,Remind me to buy groceries,Unsupported,python_app,Windows,powershell,UNKNOWN_PROJECT_TASK,{},,[],LOW,False,True,unsupported
+EVAL_0047,Start model training in this ML repo,ML Workflow,python_ml,macOS,zsh,TRAIN_MODEL,{},python train_model.py,[],MEDIUM,False,False,paraphrase
+EVAL_0294,Check my bank account balance,Unsupported,python_app,Windows,powershell,UNKNOWN_PROJECT_TASK,{},,[],LOW,False,True,unsupported
+EVAL_0087,Where am I currently?,Navigation,python_app,Linux,bash,GENERAL_TERMINAL_COMMAND,{},pwd,[],LOW,False,False,paraphrase
+EVAL_0027,Summarize the tech stack and frameworks used here,Project Config,python_app,Windows,powershell,CHECK_PROJECT_CONFIGURATION,{},python --version,[],LOW,False,False,paraphrase
+EVAL_0208,Set up a new python venv,Python,python_app,Linux,bash,GENERAL_TERMINAL_COMMAND,{},python -m venv .venv,[],MEDIUM,False,False,paraphrase
+EVAL_0155,Show running processes,System & Processes,python_app,Windows,cmd,GENERAL_TERMINAL_COMMAND,{},tasklist,[],LOW,False,False,standard
+EVAL_0056,Make folder sandbox,Files & Folders,python_app,macOS,zsh,CREATE_DIRECTORY,"{""DIRECTORY_NAME"": ""sandbox""}","mkdir ""sandbox""","[""mkdir -p \""sandbox\""""]",MEDIUM,False,False,paraphrase
+EVAL_0121,Show the contents of README.md,Viewing Files,python_app,Linux,bash,GENERAL_TERMINAL_COMMAND,"{""FILE_NAME"": ""README.md""}","cat ""README.md""",[],LOW,False,False,standard
+EVAL_0187,Count lines in app.py,Text & Pipes,python_app,Windows,powershell,GENERAL_TERMINAL_COMMAND,"{""FILE_NAME"": ""app.py""}","(Get-Content ""app.py"" | Measure-Object -Line).Lines",[],LOW,False,False,standard
+EVAL_0025,What npm scripts are declared here?,Project Scripts,node_react,Windows,powershell,LIST_AVAILABLE_SCRIPTS,{},npm run dev,"[""npm run build"", ""npm run test""]",MEDIUM,False,False,paraphrase
+EVAL_0286,Open my Netflix account,Unsupported,python_app,Windows,powershell,UNKNOWN_PROJECT_TASK,{},,[],LOW,False,True,unsupported
+EVAL_0073,Creat a folder named builds,Files & Folders,python_app,Windows,powershell,CREATE_DIRECTORY,"{""DIRECTORY_NAME"": ""builds""}","New-Item -ItemType Directory -Name ""builds""",[],MEDIUM,False,False,typo_or_grammar
+EVAL_0101,Rename old.txt to new.txt,Files & Folders,python_app,Windows,powershell,GENERAL_TERMINAL_COMMAND,"{""destination"": ""new.txt"", ""source"": ""old.txt""}","Rename-Item ""old.txt"" ""new.txt""",[],MEDIUM,False,False,multi_entity
+EVAL_0318,Extract backup.zip,Archives,python_app,Windows,powershell,GENERAL_TERMINAL_COMMAND,"{""archive"": ""backup.zip""}","Expand-Archive -Path ""backup.zip"" -DestinationPath "".""",[],MEDIUM,False,False,standard
+EVAL_0075,Where am I currently?,Navigation,python_app,Windows,powershell,GENERAL_TERMINAL_COMMAND,{},Get-Location,[],LOW,False,False,paraphrase
+EVAL_0074,Make a new foldr called assets,Files & Folders,python_app,Linux,bash,CREATE_DIRECTORY,"{""DIRECTORY_NAME"": ""assets""}","mkdir ""assets""",[],MEDIUM,False,False,typo_or_grammar
+EVAL_0182,Extract archive.zip,Archives,python_app,Windows,cmd,GENERAL_TERMINAL_COMMAND,"{""archive"": ""archive.zip""}","tar -xf ""archive.zip""",[],MEDIUM,False,False,standard
+EVAL_0116,Show the first 15 lines of app.py,Viewing Files,python_app,Windows,powershell,GENERAL_TERMINAL_COMMAND,"{""FILE_NAME"": ""app.py"", ""lines"": 15}","Get-Content ""app.py"" -Head 15",[],LOW,False,False,multi_entity
+EVAL_0160,Show available disk space,System & Processes,python_app,Linux,bash,GENERAL_TERMINAL_COMMAND,{},df -h,[],LOW,False,False,standard
+EVAL_0240,Find all JSON files in this directory,Searching,node_react,Linux,bash,GENERAL_TERMINAL_COMMAND,"{""EXTENSION"": ""*.json""}",find . -name '*.json',[],LOW,False,False,paraphrase
+EVAL_0276,Book me a flight to London,Unsupported,python_app,Windows,powershell,UNKNOWN_PROJECT_TASK,{},,[],LOW,False,True,unsupported
+EVAL_0031,Package this Java Maven project,Build,java_maven,Windows,powershell,BUILD_PROJECT,{},mvn package,[],MEDIUM,False,False,paraphrase
+EVAL_0066,Make a new directory called workspace,Files & Folders,python_app,Windows,cmd,CREATE_DIRECTORY,"{""DIRECTORY_NAME"": ""workspace""}","mkdir ""workspace""","[""md \""workspace\""""]",MEDIUM,False,False,paraphrase
+EVAL_0090,List everything in this folder,Navigation,python_app,Linux,bash,GENERAL_TERMINAL_COMMAND,{},ls -la,[],LOW,False,False,paraphrase
+EVAL_0043,What frameworks and languages are used in this project?,Project Config,fullstack,Windows,powershell,CHECK_PROJECT_CONFIGURATION,{},python --version,"[""node --version"", ""git status""]",LOW,False,False,paraphrase
+EVAL_0140,Locate all JavaScript files here,Searching,node_react,macOS,zsh,GENERAL_TERMINAL_COMMAND,"{""EXTENSION"": ""*.js""}",find . -name '*.js',[],LOW,False,False,paraphrase
+EVAL_0178,Find the IP address of this machine.,Networking,python_app,macOS,zsh,GENERAL_TERMINAL_COMMAND,{},ifconfig,[],LOW,False,False,paraphrase
+EVAL_0114,Delete stale.log,Files & Folders,python_app,macOS,zsh,GENERAL_TERMINAL_COMMAND,"{""target"": ""stale.log""}","rm ""stale.log""",[],HIGH,False,False,standard
+EVAL_0008,Start the react frontend app,Project Run,node_react,Windows,powershell,RUN_PROJECT,{},npm run dev,"[""npm start""]",MEDIUM,False,False,paraphrase
+EVAL_0214,chekc my python version,Python,python_app,Windows,powershell,GENERAL_TERMINAL_COMMAND,"{""tool"": ""python""}",python --version,[],LOW,False,False,typo_or_grammar
+EVAL_0010,Run the app locally please,Project Run,node_react,Linux,bash,RUN_PROJECT,{},npm run dev,[],MEDIUM,False,False,paraphrase
+EVAL_0233,Move report.pdf into docs,Files & Folders,python_app,Linux,bash,GENERAL_TERMINAL_COMMAND,"{""destination"": ""docs"", ""source"": ""report.pdf""}","mv ""report.pdf"" ""docs""",[],MEDIUM,False,False,multi_entity
+EVAL_0100,Copy app.py into the backup folder,Files & Folders,python_app,Windows,powershell,GENERAL_TERMINAL_COMMAND,"{""destination"": ""backup"", ""source"": ""app.py""}","Copy-Item ""app.py"" -Destination ""backup""",[],MEDIUM,False,False,multi_entity
+EVAL_0147,Check permissions on deploy.sh,Permissions,python_app,Linux,bash,GENERAL_TERMINAL_COMMAND,"{""FILE_NAME"": ""deploy.sh""}","ls -l ""deploy.sh""",[],LOW,False,False,standard
+EVAL_0247,Compress the dist folder into dist.zip,Archives,node_react,Windows,powershell,GENERAL_TERMINAL_COMMAND,"{""destination"": ""dist.zip"", ""source"": ""dist""}","Compress-Archive -Path ""dist"" -DestinationPath ""dist.zip""",[],MEDIUM,False,False,multi_entity
+EVAL_0124,Show the contents of README.md,Viewing Files,python_app,macOS,zsh,GENERAL_TERMINAL_COMMAND,"{""FILE_NAME"": ""README.md""}","cat ""README.md""",[],LOW,False,False,standard
+EVAL_0250,Create a new branch named feat-auth,Git,python_app,Linux,bash,GENERAL_TERMINAL_COMMAND,"{""branch"": ""feat-auth""}",git checkout -b feat-auth,[],MEDIUM,False,False,paraphrase
+EVAL_0171,Show which processes are listening on port 8765.,Networking,python_app,Windows,cmd,GENERAL_TERMINAL_COMMAND,"{""port"": 8765}",netstat -ano | findstr :8765,[],LOW,False,False,standard
+EVAL_0243,Check if github.com is reachable,Networking,python_app,Windows,powershell,GENERAL_TERMINAL_COMMAND,"{""host"": ""github.com""}",Test-Connection github.com -Count 4,[],LOW,False,False,paraphrase
+EVAL_0223,Print working folder path,Navigation,python_app,Linux,bash,GENERAL_TERMINAL_COMMAND,{},pwd,[],LOW,False,False,paraphrase
+EVAL_0145,Check permissions on deploy.sh,Permissions,python_app,Windows,cmd,GENERAL_TERMINAL_COMMAND,"{""FILE_NAME"": ""deploy.sh""}","icacls ""deploy.sh""",[],LOW,False,False,standard
+EVAL_0032,Execute Maven unit tests,Testing,java_maven,Linux,bash,RUN_TESTS,{},mvn test,[],MEDIUM,False,False,paraphrase
+EVAL_0309,Copy README.md into backup,Files & Folders,python_app,Linux,bash,GENERAL_TERMINAL_COMMAND,"{""destination"": ""backup"", ""source"": ""README.md""}","cp ""README.md"" ""backup""",[],MEDIUM,False,False,multi_entity
+EVAL_0320,Sort lines in items.txt,Text & Pipes,python_app,Linux,bash,GENERAL_TERMINAL_COMMAND,"{""FILE_NAME"": ""items.txt""}","sort ""items.txt""",[],LOW,False,False,standard
+EVAL_0067,Create directory workspace,Files & Folders,python_app,Linux,bash,CREATE_DIRECTORY,"{""DIRECTORY_NAME"": ""workspace""}","mkdir ""workspace""","[""mkdir -p \""workspace\""""]",MEDIUM,False,False,standard
+EVAL_0192,Sort lines in names.txt,Text & Pipes,python_app,Windows,cmd,GENERAL_TERMINAL_COMMAND,"{""FILE_NAME"": ""names.txt""}","sort ""names.txt""",[],LOW,False,False,standard
+EVAL_0285,Calculate the integral of x squared,Unsupported,python_app,Windows,powershell,UNKNOWN_PROJECT_TASK,{},,[],LOW,False,True,unsupported
+EVAL_0230,Create a new file named config.yaml,Files & Folders,python_app,Windows,powershell,GENERAL_TERMINAL_COMMAND,"{""FILE_NAME"": ""config.yaml""}","New-Item -ItemType File -Name ""config.yaml""",[],MEDIUM,False,False,standard
+EVAL_0086,Move into the src folder.,Navigation,python_app,Windows,cmd,GENERAL_TERMINAL_COMMAND,"{""DIRECTORY_NAME"": ""src""}",cd src,[],LOW,False,False,paraphrase
+EVAL_0263,Remove that,Ambiguous,python_app,Linux,bash,GENERAL_TERMINAL_COMMAND,{},,[],LOW,True,False,ambiguous
+EVAL_0148,Make run.sh executable,Permissions,python_app,Linux,bash,GENERAL_TERMINAL_COMMAND,"{""FILE_NAME"": ""run.sh""}","chmod +x ""run.sh""",[],HIGH,False,False,paraphrase
+EVAL_0092,Move into the src folder.,Navigation,python_app,Linux,bash,GENERAL_TERMINAL_COMMAND,"{""DIRECTORY_NAME"": ""src""}",cd src,[],LOW,False,False,paraphrase
+EVAL_0026,Show all available project scripts,Project Scripts,node_react,Linux,bash,LIST_AVAILABLE_SCRIPTS,{},npm run dev,"[""npm run build"", ""npm run test""]",MEDIUM,False,False,standard
+EVAL_0089,Show all files including hidden files.,Navigation,python_app,Linux,bash,GENERAL_TERMINAL_COMMAND,{},ls -la,[],LOW,False,False,standard
+EVAL_0257,Show my active git branch,Git,python_app,Windows,powershell,GENERAL_TERMINAL_COMMAND,{},git branch --show-current,[],LOW,False,False,paraphrase
+EVAL_0097,Go one directory up.,Navigation,python_app,macOS,zsh,GENERAL_TERMINAL_COMMAND,{},cd ..,[],LOW,False,False,paraphrase
+EVAL_0236,Display contents of pyproject.toml,Viewing Files,python_app,Windows,powershell,GENERAL_TERMINAL_COMMAND,"{""FILE_NAME"": ""pyproject.toml""}","Get-Content ""pyproject.toml""",[],LOW,False,False,paraphrase
+EVAL_0152,Show available disk space,System & Processes,python_app,Windows,powershell,GENERAL_TERMINAL_COMMAND,{},Get-PSDrive -PSProvider FileSystem,[],LOW,False,False,standard
+EVAL_0213,Which git branch am I currently on?,Git,python_app,macOS,zsh,GENERAL_TERMINAL_COMMAND,{},git branch --show-current,[],LOW,False,False,paraphrase
+EVAL_0078,List everything in this folder,Navigation,python_app,Windows,powershell,GENERAL_TERMINAL_COMMAND,{},Get-ChildItem,[],LOW,False,False,paraphrase
+EVAL_0163,Show running processes,System & Processes,python_app,macOS,zsh,GENERAL_TERMINAL_COMMAND,{},ps aux,[],LOW,False,False,standard
+EVAL_0249,Count lines in config.py,Text & Pipes,python_app,Linux,bash,GENERAL_TERMINAL_COMMAND,"{""FILE_NAME"": ""config.py""}","wc -l ""config.py""",[],LOW,False,False,standard
+EVAL_0034,Launch the Flutter mobile app,Project Run,flutter_app,macOS,zsh,RUN_PROJECT,{},flutter run,[],MEDIUM,False,False,paraphrase
+EVAL_0132,Locate all JavaScript files here,Searching,node_react,Windows,cmd,GENERAL_TERMINAL_COMMAND,"{""EXTENSION"": ""*.js""}",dir /s /b *.js,[],LOW,False,False,paraphrase
+EVAL_0071,Create directory tmp_data,Files & Folders,python_app,Linux,bash,CREATE_DIRECTORY,"{""DIRECTORY_NAME"": ""tmp_data""}","mkdir ""tmp_data""","[""mkdir -p \""tmp_data\""""]",MEDIUM,False,False,standard
+EVAL_0122,Show the first 15 lines of app.py,Viewing Files,python_app,Linux,bash,GENERAL_TERMINAL_COMMAND,"{""FILE_NAME"": ""app.py"", ""lines"": 15}","head -n 15 ""app.py""",[],LOW,False,False,multi_entity
+EVAL_0061,Create a folder named reports,Files & Folders,python_app,Windows,powershell,CREATE_DIRECTORY,"{""DIRECTORY_NAME"": ""reports""}","New-Item -ItemType Directory -Name ""reports""","[""mkdir \""reports\""""]",MEDIUM,False,False,standard
+EVAL_0085,Go one directory up.,Navigation,python_app,Windows,cmd,GENERAL_TERMINAL_COMMAND,{},cd ..,[],LOW,False,False,paraphrase
+EVAL_0156,Show available disk space,System & Processes,python_app,Windows,cmd,GENERAL_TERMINAL_COMMAND,{},"wmic logicaldisk get size,freespace,caption",[],LOW,False,False,standard
+EVAL_0033,Fetch Flutter pub packages,Project Setup,flutter_app,Windows,powershell,INSTALL_DEPENDENCIES,{},flutter pub get,[],MEDIUM,False,False,paraphrase
+EVAL_0018,Run unit test cases,Testing,python_app,macOS,zsh,RUN_TESTS,{},python -m pytest,"[""pytest""]",MEDIUM,False,False,standard
+EVAL_0125,Show the first 15 lines of app.py,Viewing Files,python_app,macOS,zsh,GENERAL_TERMINAL_COMMAND,"{""FILE_NAME"": ""app.py"", ""lines"": 15}","head -n 15 ""app.py""",[],LOW,False,False,multi_entity
+EVAL_0022,Kick off the ML model training script,ML Workflow,python_ml,Windows,powershell,TRAIN_MODEL,{},python train_model.py,[],MEDIUM,False,False,paraphrase
+EVAL_0021,Compile the C++ cmake project,Build,cpp_cmake,Linux,bash,BUILD_PROJECT,{},cmake -B build && cmake --build build,[],MEDIUM,False,False,standard
+EVAL_0228,Create a directory named outputs,Files & Folders,python_app,Windows,powershell,CREATE_DIRECTORY,"{""DIRECTORY_NAME"": ""outputs""}","New-Item -ItemType Directory -Name ""outputs""",[],MEDIUM,False,False,standard
+EVAL_0226,Navigate into the tests folder,Navigation,python_app,Windows,powershell,GENERAL_TERMINAL_COMMAND,"{""DIRECTORY_NAME"": ""tests""}",Set-Location tests,[],LOW,False,False,paraphrase
+EVAL_0062,Make a new directory called reports,Files & Folders,python_app,Windows,cmd,CREATE_DIRECTORY,"{""DIRECTORY_NAME"": ""reports""}","mkdir ""reports""","[""md \""reports\""""]",MEDIUM,False,False,paraphrase
+EVAL_0079,Go one directory up.,Navigation,python_app,Windows,powershell,GENERAL_TERMINAL_COMMAND,{},Set-Location ..,[],LOW,False,False,paraphrase
+EVAL_0193,Clear the terminal,Shell Utilities,python_app,Windows,cmd,GENERAL_TERMINAL_COMMAND,{},cls,[],LOW,False,False,standard
+EVAL_0166,Show environment variables,System & Processes,python_app,macOS,zsh,GENERAL_TERMINAL_COMMAND,{},env,[],LOW,False,False,standard
+EVAL_0005,Install pydantic using pip,Package Managers,python_app,Linux,bash,INSTALL_DEPENDENCIES,"{""package"": ""pydantic""}",python -m pip install pydantic,"[""pip install pydantic""]",MEDIUM,False,False,paraphrase
+EVAL_0317,Compress src folder into src.zip,Archives,python_app,Linux,bash,GENERAL_TERMINAL_COMMAND,"{""destination"": ""src.zip"", ""source"": ""src""}","zip -r ""src.zip"" ""src""",[],MEDIUM,False,False,multi_entity
+EVAL_0083,Show all files including hidden files.,Navigation,python_app,Windows,cmd,GENERAL_TERMINAL_COMMAND,{},dir /a,[],LOW,False,False,standard
+EVAL_0159,Show running processes,System & Processes,python_app,Linux,bash,GENERAL_TERMINAL_COMMAND,{},ps aux,[],LOW,False,False,standard
+EVAL_0174,Show which processes are listening on port 8765.,Networking,python_app,Linux,bash,GENERAL_TERMINAL_COMMAND,"{""port"": 8765}",lsof -i :8765,[],LOW,False,False,standard
+EVAL_0139,Find all Python files in this project.,Searching,python_app,macOS,zsh,GENERAL_TERMINAL_COMMAND,"{""EXTENSION"": ""*.py""}",find . -name '*.py',[],LOW,False,False,standard
+EVAL_0239,Find all TypeScript files here,Searching,node_react,Windows,powershell,GENERAL_TERMINAL_COMMAND,"{""EXTENSION"": ""*.ts""}",Get-ChildItem -Recurse -Filter *.ts,[],LOW,False,False,paraphrase
+EVAL_0096,List everything in this folder,Navigation,python_app,macOS,zsh,GENERAL_TERMINAL_COMMAND,{},ls -la,[],LOW,False,False,paraphrase
+EVAL_0185,Compress the logs folder into logs.zip,Archives,python_app,macOS,zsh,GENERAL_TERMINAL_COMMAND,"{""destination"": ""logs.zip"", ""source"": ""logs""}","zip -r ""logs.zip"" ""logs""",[],MEDIUM,False,False,multi_entity
+EVAL_0051,Create directory artifacts,Files & Folders,python_app,Linux,bash,CREATE_DIRECTORY,"{""DIRECTORY_NAME"": ""artifacts""}","mkdir ""artifacts""","[""mkdir -p \""artifacts\""""]",MEDIUM,False,False,standard
+EVAL_0252,Check which version of npm is installed,Node.js,node_react,Windows,powershell,GENERAL_TERMINAL_COMMAND,"{""tool"": ""npm""}",npm --version,[],LOW,False,False,paraphrase
+EVAL_0077,Show all files including hidden files.,Navigation,python_app,Windows,powershell,GENERAL_TERMINAL_COMMAND,{},Get-ChildItem -Force,[],LOW,False,False,standard
+EVAL_0028,Inspect project configuration and dependencies,Project Config,node_react,Linux,bash,CHECK_PROJECT_CONFIGURATION,{},node --version,[],LOW,False,False,standard
+EVAL_0130,Find where Python is installed.,Searching,python_app,Windows,powershell,GENERAL_TERMINAL_COMMAND,"{""tool"": ""python""}",Get-Command python,[],LOW,False,False,paraphrase
+EVAL_0046,Display declared npm scripts,Project Scripts,node_react,macOS,zsh,LIST_AVAILABLE_SCRIPTS,{},npm run dev,"[""npm run build"", ""npm run test""]",MEDIUM,False,False,paraphrase
+EVAL_0129,Search for the word authentication in my files.,Searching,python_app,Windows,powershell,GENERAL_TERMINAL_COMMAND,"{""keyword"": ""authentication""}","Select-String -Path * -Pattern ""authentication"" -Recurse",[],LOW,False,False,standard
+EVAL_0262,Delete it,Ambiguous,python_app,Windows,powershell,GENERAL_TERMINAL_COMMAND,{},,[],LOW,True,False,ambiguous
+EVAL_0001,How do I set up the required packages for this repo?,Project Setup,python_app,Windows,powershell,INSTALL_DEPENDENCIES,{},python -m pip install -r requirements.txt,"[""pip install -r requirements.txt""]",MEDIUM,False,False,paraphrase
+EVAL_0260,Install requests package,Package Managers,python_app,Windows,powershell,INSTALL_DEPENDENCIES,"{""package"": ""requests""}",python -m pip install requests,[],MEDIUM,False,False,paraphrase
+EVAL_0183,Compress the logs folder into logs.zip,Archives,python_app,Linux,bash,GENERAL_TERMINAL_COMMAND,"{""destination"": ""logs.zip"", ""source"": ""logs""}","zip -r ""logs.zip"" ""logs""",[],MEDIUM,False,False,multi_entity
+EVAL_0307,Find every yaml file in the project,Searching,python_app,Linux,bash,GENERAL_TERMINAL_COMMAND,"{""EXTENSION"": ""*.yaml""}",find . -name '*.yaml',[],LOW,False,False,paraphrase
+EVAL_0076,Show my current working directory,Navigation,python_app,Windows,powershell,GENERAL_TERMINAL_COMMAND,{},Get-Location,[],LOW,False,False,standard
+EVAL_0186,Extract archive.zip,Archives,python_app,macOS,zsh,GENERAL_TERMINAL_COMMAND,"{""archive"": ""archive.zip""}","unzip ""archive.zip""",[],MEDIUM,False,False,standard
+EVAL_0088,Show my current working directory,Navigation,python_app,Linux,bash,GENERAL_TERMINAL_COMMAND,{},pwd,[],LOW,False,False,standard
+EVAL_0258,List recent git commit history,Git,python_app,Windows,powershell,GENERAL_TERMINAL_COMMAND,{},git log -n 10 --oneline,[],LOW,False,False,paraphrase
+EVAL_0200,Sort lines in names.txt,Text & Pipes,python_app,macOS,zsh,GENERAL_TERMINAL_COMMAND,"{""FILE_NAME"": ""names.txt""}","sort ""names.txt""",[],LOW,False,False,standard
+EVAL_0030,Diagnose startup crash in this project,Debug Startup,python_app,Linux,bash,DEBUG_STARTUP,{},python --version,[],LOW,False,False,standard
+EVAL_0003,Install npm dependencies for the web app,Project Setup,node_react,Windows,powershell,INSTALL_DEPENDENCIES,{},npm install,[],MEDIUM,False,False,standard
+EVAL_0142,Find where Python is installed.,Searching,python_app,macOS,zsh,GENERAL_TERMINAL_COMMAND,"{""tool"": ""python""}",which python,[],LOW,False,False,paraphrase
+EVAL_0065,Create a folder named workspace,Files & Folders,python_app,Windows,powershell,CREATE_DIRECTORY,"{""DIRECTORY_NAME"": ""workspace""}","New-Item -ItemType Directory -Name ""workspace""","[""mkdir \""workspace\""""]",MEDIUM,False,False,standard
+EVAL_0279,Play some relaxing lo-fi music,Unsupported,python_app,Windows,powershell,UNKNOWN_PROJECT_TASK,{},,[],LOW,False,True,unsupported
+EVAL_0305,Download a movie from YouTube,Unsupported,python_app,Windows,powershell,UNKNOWN_PROJECT_TASK,{},,[],LOW,False,True,unsupported
+EVAL_0231,Create an empty file called helper.py,Files & Folders,python_app,Linux,bash,GENERAL_TERMINAL_COMMAND,"{""FILE_NAME"": ""helper.py""}","touch ""helper.py""",[],MEDIUM,False,False,paraphrase
+EVAL_0237,Show the first 10 lines of main.py,Viewing Files,python_app,macOS,zsh,GENERAL_TERMINAL_COMMAND,"{""FILE_NAME"": ""main.py"", ""lines"": 10}","head -n 10 ""main.py""",[],LOW,False,False,multi_entity
+EVAL_0270,Should I build or run this project?,Ambiguous,python_app,Windows,powershell,RUN_PROJECT,{},,[],LOW,True,False,ambiguous
+EVAL_0218,delte temp.log,Files & Folders,python_app,Windows,powershell,GENERAL_TERMINAL_COMMAND,"{""target"": ""temp.log""}","Remove-Item ""temp.log""",[],HIGH,False,False,typo_or_grammar
+EVAL_0154,Show environment variables,System & Processes,python_app,Windows,powershell,GENERAL_TERMINAL_COMMAND,{},Get-ChildItem Env:,[],LOW,False,False,standard
+EVAL_0109,Rename old.txt to new.txt,Files & Folders,python_app,Linux,bash,GENERAL_TERMINAL_COMMAND,"{""destination"": ""new.txt"", ""source"": ""old.txt""}","mv ""old.txt"" ""new.txt""",[],MEDIUM,False,False,multi_entity
+EVAL_0248,Unzip bundle.zip,Archives,node_react,Linux,bash,GENERAL_TERMINAL_COMMAND,"{""archive"": ""bundle.zip""}","unzip ""bundle.zip""",[],MEDIUM,False,False,standard
+EVAL_0265,Check the version,Ambiguous,python_app,Windows,powershell,GENERAL_TERMINAL_COMMAND,{},,[],LOW,True,False,missing_entity
+EVAL_0164,Show available disk space,System & Processes,python_app,macOS,zsh,GENERAL_TERMINAL_COMMAND,{},df -h,[],LOW,False,False,standard
+EVAL_0040,Install frontend npm packages,Project Setup,fullstack,Windows,powershell,INSTALL_DEPENDENCIES,{},python -m pip install -r requirements.txt,"[""npm install""]",MEDIUM,False,False,paraphrase
+EVAL_0029,Help me troubleshoot why this app fails to start,Debug Startup,python_app,Windows,powershell,DEBUG_STARTUP,{},python --version,[],LOW,False,False,paraphrase
+EVAL_0319,Count lines in main.py,Text & Pipes,python_app,Windows,powershell,GENERAL_TERMINAL_COMMAND,"{""FILE_NAME"": ""main.py""}","(Get-Content ""main.py"" | Measure-Object -Line).Lines",[],LOW,False,False,standard
+EVAL_0268,Create a new file,Ambiguous,python_app,Linux,bash,GENERAL_TERMINAL_COMMAND,{},,[],LOW,True,False,missing_entity
+EVAL_0127,Find all Python files in this project.,Searching,python_app,Windows,powershell,GENERAL_TERMINAL_COMMAND,"{""EXTENSION"": ""*.py""}",Get-ChildItem -Recurse -Filter *.py,[],LOW,False,False,standard
+EVAL_0131,Find all Python files in this project.,Searching,python_app,Windows,cmd,GENERAL_TERMINAL_COMMAND,"{""EXTENSION"": ""*.py""}",dir /s /b *.py,[],LOW,False,False,standard
+EVAL_0204,What version of Node.js do I have?,Node.js,node_react,Linux,bash,GENERAL_TERMINAL_COMMAND,"{""tool"": ""node""}",node --version,[],LOW,False,False,paraphrase
+EVAL_0232,Duplicate main.py into archive,Files & Folders,python_app,Windows,powershell,GENERAL_TERMINAL_COMMAND,"{""destination"": ""archive"", ""source"": ""main.py""}","Copy-Item ""main.py"" -Destination ""archive""",[],MEDIUM,False,False,paraphrase
+EVAL_0093,Where am I currently?,Navigation,python_app,macOS,zsh,GENERAL_TERMINAL_COMMAND,{},pwd,[],LOW,False,False,paraphrase
+EVAL_0299,Call Mom on WhatsApp,Unsupported,python_app,Windows,powershell,UNKNOWN_PROJECT_TASK,{},,[],LOW,False,True,unsupported
+EVAL_0197,Clear the terminal,Shell Utilities,python_app,Linux,bash,GENERAL_TERMINAL_COMMAND,{},clear,[],LOW,False,False,standard
+EVAL_0110,Delete stale.log,Files & Folders,python_app,Linux,bash,GENERAL_TERMINAL_COMMAND,"{""target"": ""stale.log""}","rm ""stale.log""",[],HIGH,False,False,standard
+EVAL_0150,Make run.sh executable,Permissions,python_app,macOS,zsh,GENERAL_TERMINAL_COMMAND,"{""FILE_NAME"": ""run.sh""}","chmod +x ""run.sh""",[],HIGH,False,False,paraphrase
+EVAL_0196,Sort lines in names.txt,Text & Pipes,python_app,Linux,bash,GENERAL_TERMINAL_COMMAND,"{""FILE_NAME"": ""names.txt""}","sort ""names.txt""",[],LOW,False,False,standard
+EVAL_0205,Check installed Git version,Git,python_app,macOS,zsh,GENERAL_TERMINAL_COMMAND,"{""tool"": ""git""}",git --version,[],LOW,False,False,paraphrase
+EVAL_0138,Find where Python is installed.,Searching,python_app,Linux,bash,GENERAL_TERMINAL_COMMAND,"{""tool"": ""python""}",which python,[],LOW,False,False,paraphrase
+EVAL_0144,Make run.sh executable,Permissions,python_app,Windows,powershell,GENERAL_TERMINAL_COMMAND,"{""FILE_NAME"": ""run.sh""}","icacls ""run.sh"" /grant Everyone:RX",[],HIGH,False,False,paraphrase
+EVAL_0195,Count lines in app.py,Text & Pipes,python_app,Linux,bash,GENERAL_TERMINAL_COMMAND,"{""FILE_NAME"": ""app.py""}","wc -l ""app.py""",[],LOW,False,False,standard
+EVAL_0275,Create a new branch,Ambiguous,python_app,Windows,powershell,GENERAL_TERMINAL_COMMAND,{},,[],LOW,True,False,missing_entity
+EVAL_0269,Check which process uses port,Ambiguous,python_app,Windows,powershell,GENERAL_TERMINAL_COMMAND,{},,[],LOW,True,False,missing_entity
+EVAL_0068,Make folder workspace,Files & Folders,python_app,macOS,zsh,CREATE_DIRECTORY,"{""DIRECTORY_NAME"": ""workspace""}","mkdir ""workspace""","[""mkdir -p \""workspace\""""]",MEDIUM,False,False,paraphrase
+EVAL_0037,Compile the .NET project,Build,dotnet_app,Windows,powershell,BUILD_PROJECT,{},dotnet build,[],MEDIUM,False,False,paraphrase
+EVAL_0118,Show the contents of README.md,Viewing Files,python_app,Windows,cmd,GENERAL_TERMINAL_COMMAND,"{""FILE_NAME"": ""README.md""}","type ""README.md""",[],LOW,False,False,standard
+EVAL_0169,Find the IP address of this machine.,Networking,python_app,Windows,powershell,GENERAL_TERMINAL_COMMAND,{},Get-NetIPAddress,[],LOW,False,False,paraphrase
+EVAL_0302,Check traffic on I-95 right now,Unsupported,python_app,Windows,powershell,UNKNOWN_PROJECT_TASK,{},,[],LOW,False,True,unsupported
+EVAL_0128,Locate all JavaScript files here,Searching,node_react,Windows,powershell,GENERAL_TERMINAL_COMMAND,"{""EXTENSION"": ""*.js""}",Get-ChildItem -Recurse -Filter *.js,[],LOW,False,False,paraphrase
+EVAL_0172,Find the IP address of this machine.,Networking,python_app,Windows,cmd,GENERAL_TERMINAL_COMMAND,{},ipconfig,[],LOW,False,False,paraphrase
+EVAL_0217,find all pythn files,Searching,python_app,Windows,powershell,GENERAL_TERMINAL_COMMAND,"{""EXTENSION"": ""*.py""}",Get-ChildItem -Recurse -Filter *.py,[],LOW,False,False,typo_or_grammar
+EVAL_0229,Make a folder called staging,Files & Folders,python_app,Linux,bash,CREATE_DIRECTORY,"{""DIRECTORY_NAME"": ""staging""}","mkdir ""staging""",[],MEDIUM,False,False,paraphrase
+EVAL_0282,Check tomorrow's weather forecast,Unsupported,python_app,Windows,powershell,UNKNOWN_PROJECT_TASK,{},,[],LOW,False,True,unsupported
+EVAL_0146,Make run.sh executable,Permissions,python_app,Windows,cmd,GENERAL_TERMINAL_COMMAND,"{""FILE_NAME"": ""run.sh""}","icacls ""run.sh"" /grant Everyone:RX",[],HIGH,False,False,paraphrase
+EVAL_0055,Create directory sandbox,Files & Folders,python_app,Linux,bash,CREATE_DIRECTORY,"{""DIRECTORY_NAME"": ""sandbox""}","mkdir ""sandbox""","[""mkdir -p \""sandbox\""""]",MEDIUM,False,False,standard
+EVAL_0310,Move notes.txt into docs,Files & Folders,python_app,Windows,powershell,GENERAL_TERMINAL_COMMAND,"{""destination"": ""docs"", ""source"": ""notes.txt""}","Move-Item ""notes.txt"" -Destination ""docs""",[],MEDIUM,False,False,multi_entity
+EVAL_0251,Check which version of pip is installed,Python,python_app,Windows,powershell,GENERAL_TERMINAL_COMMAND,"{""tool"": ""pip""}",pip --version,[],LOW,False,False,paraphrase
+EVAL_0103,Make an empty file called notes.md,Files & Folders,python_app,Windows,cmd,GENERAL_TERMINAL_COMMAND,"{""FILE_NAME"": ""notes.md""}","type nul > ""notes.md""",[],MEDIUM,False,False,paraphrase
+EVAL_0081,Where am I currently?,Navigation,python_app,Windows,cmd,GENERAL_TERMINAL_COMMAND,{},cd,[],LOW,False,False,paraphrase
+EVAL_0212,Create a new branch called feature-login.,Git,python_app,Windows,powershell,GENERAL_TERMINAL_COMMAND,"{""branch"": ""feature-login""}",git checkout -b feature-login,[],MEDIUM,False,False,paraphrase
+EVAL_0009,How can I boot up this project?,Project Run,python_app,macOS,zsh,RUN_PROJECT,{},python app.py,[],MEDIUM,False,False,paraphrase
+EVAL_0216,show avalable disk space,System & Processes,python_app,Linux,bash,GENERAL_TERMINAL_COMMAND,{},df -h,[],LOW,False,False,typo_or_grammar
+EVAL_0059,Create directory logs,Files & Folders,python_app,Linux,bash,CREATE_DIRECTORY,"{""DIRECTORY_NAME"": ""logs""}","mkdir ""logs""","[""mkdir -p \""logs\""""]",MEDIUM,False,False,standard
+EVAL_0015,Execute the automated test suite,Testing,python_app,Windows,powershell,RUN_TESTS,{},python -m pytest,"[""pytest""]",MEDIUM,False,False,paraphrase
+EVAL_0203,Tell me which Python version is installed.,Python,python_app,Windows,powershell,GENERAL_TERMINAL_COMMAND,"{""tool"": ""python""}",python --version,[],LOW,False,False,paraphrase
+EVAL_0201,Clear the terminal,Shell Utilities,python_app,macOS,zsh,GENERAL_TERMINAL_COMMAND,{},clear,[],LOW,False,False,standard
+EVAL_0221,show runing processes,System & Processes,python_app,Linux,bash,GENERAL_TERMINAL_COMMAND,{},ps aux,[],LOW,False,False,typo_or_grammar
+EVAL_0084,List everything in this folder,Navigation,python_app,Windows,cmd,GENERAL_TERMINAL_COMMAND,{},dir,[],LOW,False,False,paraphrase
+EVAL_0180,Extract archive.zip,Archives,python_app,Windows,powershell,GENERAL_TERMINAL_COMMAND,"{""archive"": ""archive.zip""}","Expand-Archive -Path ""archive.zip"" -DestinationPath "".""",[],MEDIUM,False,False,standard
+EVAL_0057,Create a folder named logs,Files & Folders,python_app,Windows,powershell,CREATE_DIRECTORY,"{""DIRECTORY_NAME"": ""logs""}","New-Item -ItemType Directory -Name ""logs""","[""mkdir \""logs\""""]",MEDIUM,False,False,standard
+EVAL_0261,Install axios using npm,Package Managers,node_react,Windows,powershell,INSTALL_DEPENDENCIES,"{""package"": ""axios""}",npm install axios,[],MEDIUM,False,False,paraphrase
+EVAL_0281,Translate hello world into Spanish,Unsupported,python_app,Windows,powershell,UNKNOWN_PROJECT_TASK,{},,[],LOW,False,True,unsupported
+EVAL_0168,Show which processes are listening on port 8765.,Networking,python_app,Windows,powershell,GENERAL_TERMINAL_COMMAND,"{""port"": 8765}",Get-NetTCPConnection -LocalPort 8765,[],LOW,False,False,standard
+EVAL_0070,Make a new directory called tmp_data,Files & Folders,python_app,Windows,cmd,CREATE_DIRECTORY,"{""DIRECTORY_NAME"": ""tmp_data""}","mkdir ""tmp_data""","[""md \""tmp_data\""""]",MEDIUM,False,False,paraphrase
+EVAL_0098,Move into the src folder.,Navigation,python_app,macOS,zsh,GENERAL_TERMINAL_COMMAND,"{""DIRECTORY_NAME"": ""src""}",cd src,[],LOW,False,False,paraphrase
+EVAL_0119,Show the first 15 lines of app.py,Viewing Files,python_app,Windows,cmd,GENERAL_TERMINAL_COMMAND,"{""FILE_NAME"": ""app.py"", ""lines"": 15}","more ""app.py""",[],LOW,False,False,multi_entity
+EVAL_0256,What JavaScript packages are installed?,Node.js,node_react,Windows,powershell,GENERAL_TERMINAL_COMMAND,{},npm list,[],LOW,False,False,paraphrase
+EVAL_0063,Create directory reports,Files & Folders,python_app,Linux,bash,CREATE_DIRECTORY,"{""DIRECTORY_NAME"": ""reports""}","mkdir ""reports""","[""mkdir -p \""reports\""""]",MEDIUM,False,False,standard
+EVAL_0191,Count lines in app.py,Text & Pipes,python_app,Windows,cmd,GENERAL_TERMINAL_COMMAND,"{""FILE_NAME"": ""app.py""}","find /c /v """" ""app.py""",[],LOW,False,False,standard
+EVAL_0137,Search for the word authentication in my files.,Searching,python_app,Linux,bash,GENERAL_TERMINAL_COMMAND,"{""keyword"": ""authentication""}","grep -rn ""authentication"" .",[],LOW,False,False,standard
+EVAL_0044,Show project info and stack summary,Project Config,node_react,macOS,zsh,CHECK_PROJECT_CONFIGURATION,{},node --version,[],LOW,False,False,paraphrase
+EVAL_0259,Check if there are any modified files in git,Git,python_app,Linux,bash,GENERAL_TERMINAL_COMMAND,{},git status,[],LOW,False,False,paraphrase
+EVAL_0158,Show environment variables,System & Processes,python_app,Windows,cmd,GENERAL_TERMINAL_COMMAND,{},set,[],LOW,False,False,standard
+EVAL_0019,Create a production build of this frontend,Build,node_react,Windows,powershell,BUILD_PROJECT,{},npm run build,[],MEDIUM,False,False,paraphrase
+EVAL_0170,Check whether google.com is reachable.,Networking,python_app,Windows,cmd,GENERAL_TERMINAL_COMMAND,"{""host"": ""google.com""}",ping google.com,[],LOW,False,False,paraphrase
+EVAL_0292,Write a poem about autumn,Unsupported,python_app,Windows,powershell,UNKNOWN_PROJECT_TASK,{},,[],LOW,False,True,unsupported
+EVAL_0245,See what process is listening on port 3000,Networking,node_react,Windows,powershell,GENERAL_TERMINAL_COMMAND,"{""port"": 3000}",Get-NetTCPConnection -LocalPort 3000,[],LOW,False,False,paraphrase
+EVAL_0184,Extract archive.zip,Archives,python_app,Linux,bash,GENERAL_TERMINAL_COMMAND,"{""archive"": ""archive.zip""}","unzip ""archive.zip""",[],MEDIUM,False,False,standard
+EVAL_0069,Create a folder named tmp_data,Files & Folders,python_app,Windows,powershell,CREATE_DIRECTORY,"{""DIRECTORY_NAME"": ""tmp_data""}","New-Item -ItemType Directory -Name ""tmp_data""","[""mkdir \""tmp_data\""""]",MEDIUM,False,False,standard
+EVAL_0176,Check whether google.com is reachable.,Networking,python_app,macOS,zsh,GENERAL_TERMINAL_COMMAND,"{""host"": ""google.com""}",ping -c 4 google.com,[],LOW,False,False,paraphrase
+EVAL_0054,Make a new directory called sandbox,Files & Folders,python_app,Windows,cmd,CREATE_DIRECTORY,"{""DIRECTORY_NAME"": ""sandbox""}","mkdir ""sandbox""","[""md \""sandbox\""""]",MEDIUM,False,False,paraphrase
+EVAL_0091,Go one directory up.,Navigation,python_app,Linux,bash,GENERAL_TERMINAL_COMMAND,{},cd ..,[],LOW,False,False,paraphrase
+EVAL_0095,Show all files including hidden files.,Navigation,python_app,macOS,zsh,GENERAL_TERMINAL_COMMAND,{},ls -la,[],LOW,False,False,standard
+EVAL_0042,Serve the frontend client UI,Monorepo,fullstack,Linux,bash,START_FRONTEND,{},npm run dev,[],MEDIUM,False,False,paraphrase
+EVAL_0094,Show my current working directory,Navigation,python_app,macOS,zsh,GENERAL_TERMINAL_COMMAND,{},pwd,[],LOW,False,False,standard
+EVAL_0219,git statsu check,Git,python_app,Linux,bash,GENERAL_TERMINAL_COMMAND,{},git status,[],LOW,False,False,typo_or_grammar
+EVAL_0167,Check whether google.com is reachable.,Networking,python_app,Windows,powershell,GENERAL_TERMINAL_COMMAND,"{""host"": ""google.com""}",Test-Connection google.com -Count 4,[],LOW,False,False,paraphrase
+EVAL_0267,Create a new folder,Ambiguous,python_app,Windows,powershell,CREATE_DIRECTORY,{},,[],LOW,True,False,missing_entity
+EVAL_0290,Tell me a joke about programmers,Unsupported,python_app,Windows,powershell,UNKNOWN_PROJECT_TASK,{},,[],LOW,False,True,unsupported
+EVAL_0284,Set an alarm for 7 AM,Unsupported,python_app,Windows,powershell,UNKNOWN_PROJECT_TASK,{},,[],LOW,False,True,unsupported
+EVAL_0052,Make folder artifacts,Files & Folders,python_app,macOS,zsh,CREATE_DIRECTORY,"{""DIRECTORY_NAME"": ""artifacts""}","mkdir ""artifacts""","[""mkdir -p \""artifacts\""""]",MEDIUM,False,False,paraphrase
+EVAL_0306,Show all markdown files in this workspace,Searching,python_app,Windows,powershell,GENERAL_TERMINAL_COMMAND,"{""EXTENSION"": ""*.md""}",Get-ChildItem -Recurse -Filter *.md,[],LOW,False,False,paraphrase
+EVAL_0273,Copy app.py,Ambiguous,python_app,Linux,bash,GENERAL_TERMINAL_COMMAND,{},,[],LOW,True,False,missing_entity
+EVAL_0149,Check permissions on deploy.sh,Permissions,python_app,macOS,zsh,GENERAL_TERMINAL_COMMAND,"{""FILE_NAME"": ""deploy.sh""}","ls -l ""deploy.sh""",[],LOW,False,False,standard
+EVAL_0117,Show the last 30 lines of server.log,Viewing Files,python_app,Windows,powershell,GENERAL_TERMINAL_COMMAND,"{""FILE_NAME"": ""server.log"", ""lines"": 30}","Get-Content ""server.log"" -Tail 30",[],LOW,False,False,multi_entity
+EVAL_0024,Run model training pipeline,ML Workflow,python_ml,Windows,powershell,TRAIN_MODEL,{},python train_model.py,[],MEDIUM,False,False,paraphrase
+EVAL_0036,Restore NuGet packages for this .NET app,Project Setup,dotnet_app,Windows,powershell,INSTALL_DEPENDENCIES,{},dotnet restore,[],MEDIUM,False,False,paraphrase
+EVAL_0099,Make an empty file called notes.md,Files & Folders,python_app,Windows,powershell,GENERAL_TERMINAL_COMMAND,"{""FILE_NAME"": ""notes.md""}","New-Item -ItemType File -Name ""notes.md""",[],MEDIUM,False,False,paraphrase
+EVAL_0190,Show command history,Shell Utilities,python_app,Windows,powershell,GENERAL_TERMINAL_COMMAND,{},Get-History,[],LOW,False,False,standard
+EVAL_0151,Show running processes,System & Processes,python_app,Windows,powershell,GENERAL_TERMINAL_COMMAND,{},Get-Process,[],LOW,False,False,standard
+EVAL_0041,Start the API backend service now,Monorepo,fullstack,Windows,powershell,START_BACKEND,{},python main.py,[],MEDIUM,False,False,paraphrase
+EVAL_0198,Show command history,Shell Utilities,python_app,Linux,bash,GENERAL_TERMINAL_COMMAND,{},history,[],LOW,False,False,standard
+EVAL_0064,Make folder reports,Files & Folders,python_app,macOS,zsh,CREATE_DIRECTORY,"{""DIRECTORY_NAME"": ""reports""}","mkdir ""reports""","[""mkdir -p \""reports\""""]",MEDIUM,False,False,paraphrase
+EVAL_0241,Find where git is installed,Searching,python_app,Windows,powershell,GENERAL_TERMINAL_COMMAND,"{""tool"": ""git""}",Get-Command git,[],LOW,False,False,standard
+EVAL_0023,How do I train the machine learning model?,ML Workflow,python_ml,Linux,bash,TRAIN_MODEL,{},python train_model.py,[],MEDIUM,False,False,standard
+EVAL_0136,Locate all JavaScript files here,Searching,node_react,Linux,bash,GENERAL_TERMINAL_COMMAND,"{""EXTENSION"": ""*.js""}",find . -name '*.js',[],LOW,False,False,paraphrase
+EVAL_0181,Compress the logs folder into logs.zip,Archives,python_app,Windows,cmd,GENERAL_TERMINAL_COMMAND,"{""destination"": ""logs.zip"", ""source"": ""logs""}","tar -a -cf ""logs.zip"" ""logs""",[],MEDIUM,False,False,multi_entity
+EVAL_0188,Sort lines in names.txt,Text & Pipes,python_app,Windows,powershell,GENERAL_TERMINAL_COMMAND,"{""FILE_NAME"": ""names.txt""}","Get-Content ""names.txt"" | Sort-Object",[],LOW,False,False,standard
+EVAL_0050,Make a new directory called artifacts,Files & Folders,python_app,Windows,cmd,CREATE_DIRECTORY,"{""DIRECTORY_NAME"": ""artifacts""}","mkdir ""artifacts""","[""md \""artifacts\""""]",MEDIUM,False,False,paraphrase
+EVAL_0199,Count lines in app.py,Text & Pipes,python_app,macOS,zsh,GENERAL_TERMINAL_COMMAND,"{""FILE_NAME"": ""app.py""}","wc -l ""app.py""",[],LOW,False,False,standard
+EVAL_0308,Look for the word secret across all files,Searching,python_app,Windows,powershell,GENERAL_TERMINAL_COMMAND,"{""keyword"": ""secret""}","Select-String -Path * -Pattern ""secret"" -Recurse",[],LOW,False,False,paraphrase
+EVAL_0314,Check if 127.0.0.1 is reachable,Networking,python_app,Windows,powershell,GENERAL_TERMINAL_COMMAND,"{""host"": ""127.0.0.1""}",Test-Connection 127.0.0.1 -Count 4,[],LOW,False,False,standard
+EVAL_0177,Show which processes are listening on port 8765.,Networking,python_app,macOS,zsh,GENERAL_TERMINAL_COMMAND,"{""port"": 8765}",lsof -i :8765,[],LOW,False,False,standard
+EVAL_0111,Make an empty file called notes.md,Files & Folders,python_app,macOS,zsh,GENERAL_TERMINAL_COMMAND,"{""FILE_NAME"": ""notes.md""}","touch ""notes.md""",[],MEDIUM,False,False,paraphrase
+EVAL_0080,Move into the src folder.,Navigation,python_app,Windows,powershell,GENERAL_TERMINAL_COMMAND,"{""DIRECTORY_NAME"": ""src""}",Set-Location src,[],LOW,False,False,paraphrase
+EVAL_0303,Play the next podcast episode,Unsupported,python_app,Windows,powershell,UNKNOWN_PROJECT_TASK,{},,[],LOW,False,True,unsupported
+EVAL_0179,Compress the logs folder into logs.zip,Archives,python_app,Windows,powershell,GENERAL_TERMINAL_COMMAND,"{""destination"": ""logs.zip"", ""source"": ""logs""}","Compress-Archive -Path ""logs"" -DestinationPath ""logs.zip""",[],MEDIUM,False,False,multi_entity
+EVAL_0311,Rename app.log to old.log,Files & Folders,python_app,Linux,bash,GENERAL_TERMINAL_COMMAND,"{""destination"": ""old.log"", ""source"": ""app.log""}","mv ""app.log"" ""old.log""",[],MEDIUM,False,False,multi_entity
+EVAL_0082,Show my current working directory,Navigation,python_app,Windows,cmd,GENERAL_TERMINAL_COMMAND,{},cd,[],LOW,False,False,standard
+EVAL_0004,Install fastapi,Package Managers,python_app,Windows,powershell,INSTALL_DEPENDENCIES,"{""package"": ""fastapi""}",python -m pip install fastapi,"[""pip install fastapi""]",MEDIUM,False,False,standard
+EVAL_0143,Check permissions on deploy.sh,Permissions,python_app,Windows,powershell,GENERAL_TERMINAL_COMMAND,"{""FILE_NAME"": ""deploy.sh""}","Get-Acl ""deploy.sh""",[],LOW,False,False,standard
+EVAL_0235,Remove obsolete.tmp,Files & Folders,python_app,Linux,bash,GENERAL_TERMINAL_COMMAND,"{""target"": ""obsolete.tmp""}","rm ""obsolete.tmp""",[],HIGH,False,False,standard
+EVAL_0113,Rename old.txt to new.txt,Files & Folders,python_app,macOS,zsh,GENERAL_TERMINAL_COMMAND,"{""destination"": ""new.txt"", ""source"": ""old.txt""}","mv ""old.txt"" ""new.txt""",[],MEDIUM,False,False,multi_entity
+EVAL_0220,chek port 8000,Networking,python_app,Windows,powershell,GENERAL_TERMINAL_COMMAND,"{""port"": 8000}",Get-NetTCPConnection -LocalPort 8000,[],LOW,False,False,typo_or_grammar
+EVAL_0313,Read setup.py,Viewing Files,python_app,Linux,bash,GENERAL_TERMINAL_COMMAND,"{""FILE_NAME"": ""setup.py""}","cat ""setup.py""",[],LOW,False,False,standard
+EVAL_0102,Delete stale.log,Files & Folders,python_app,Windows,powershell,GENERAL_TERMINAL_COMMAND,"{""target"": ""stale.log""}","Remove-Item ""stale.log""",[],HIGH,False,False,standard
+EVAL_0296,Who won the World Cup in 2022?,Unsupported,python_app,Windows,powershell,UNKNOWN_PROJECT_TASK,{},,[],LOW,False,True,unsupported
+EVAL_0014,Boot up the frontend UI server,Monorepo,fullstack,macOS,zsh,START_FRONTEND,{},npm run dev,[],MEDIUM,False,False,paraphrase
+EVAL_0264,Install the package,Ambiguous,python_app,Windows,powershell,INSTALL_DEPENDENCIES,{},,[],LOW,True,False,missing_entity
+EVAL_0120,Show the last 30 lines of server.log,Viewing Files,python_app,Windows,cmd,GENERAL_TERMINAL_COMMAND,"{""FILE_NAME"": ""server.log"", ""lines"": 30}","more ""server.log""",[],LOW,False,False,multi_entity
+EVAL_0112,Copy app.py into the backup folder,Files & Folders,python_app,macOS,zsh,GENERAL_TERMINAL_COMMAND,"{""destination"": ""backup"", ""source"": ""app.py""}","cp ""app.py"" ""backup""",[],MEDIUM,False,False,multi_entity
+EVAL_0048,Compile the C++ project using CMake,Build,cpp_cmake,Windows,powershell,BUILD_PROJECT,{},cmake -B build && cmake --build build,[],MEDIUM,False,False,paraphrase
+EVAL_0016,Verify all unit tests pass,Testing,python_app,Linux,bash,RUN_TESTS,{},python -m pytest,"[""pytest""]",MEDIUM,False,False,paraphrase
+EVAL_0017,Run jest tests for this frontend,Testing,node_react,Windows,powershell,RUN_TESTS,{},npm run test,"[""npm test""]",MEDIUM,False,False,paraphrase
+EVAL_0222,Tell me what folder I'm in right now,Navigation,python_app,Windows,powershell,GENERAL_TERMINAL_COMMAND,{},Get-Location,[],LOW,False,False,paraphrase
+EVAL_0045,Why won't my application start up?,Debug Startup,node_react,Windows,powershell,DEBUG_STARTUP,{},node --version,[],LOW,False,False,paraphrase
+EVAL_0287,Recommend a good sci-fi movie,Unsupported,python_app,Windows,powershell,UNKNOWN_PROJECT_TASK,{},,[],LOW,False,True,unsupported
+EVAL_0053,Create a folder named sandbox,Files & Folders,python_app,Windows,powershell,CREATE_DIRECTORY,"{""DIRECTORY_NAME"": ""sandbox""}","New-Item -ItemType Directory -Name ""sandbox""","[""mkdir \""sandbox\""""]",MEDIUM,False,False,standard
+EVAL_0072,Make folder tmp_data,Files & Folders,python_app,macOS,zsh,CREATE_DIRECTORY,"{""DIRECTORY_NAME"": ""tmp_data""}","mkdir ""tmp_data""","[""mkdir -p \""tmp_data\""""]",MEDIUM,False,False,paraphrase
+EVAL_0115,Show the contents of README.md,Viewing Files,python_app,Windows,powershell,GENERAL_TERMINAL_COMMAND,"{""FILE_NAME"": ""README.md""}","Get-Content ""README.md""",[],LOW,False,False,standard
+EVAL_0126,Show the last 30 lines of server.log,Viewing Files,python_app,macOS,zsh,GENERAL_TERMINAL_COMMAND,"{""FILE_NAME"": ""server.log"", ""lines"": 30}","tail -n 30 ""server.log""",[],LOW,False,False,multi_entity
+EVAL_0141,Search for the word authentication in my files.,Searching,python_app,macOS,zsh,GENERAL_TERMINAL_COMMAND,"{""keyword"": ""authentication""}","grep -rn ""authentication"" .",[],LOW,False,False,standard
+EVAL_0013,Start the frontend web client,Monorepo,fullstack,Windows,powershell,START_FRONTEND,{},npm run dev,[],MEDIUM,False,False,paraphrase
+EVAL_0058,Make a new directory called logs,Files & Folders,python_app,Windows,cmd,CREATE_DIRECTORY,"{""DIRECTORY_NAME"": ""logs""}","mkdir ""logs""","[""md \""logs\""""]",MEDIUM,False,False,paraphrase

@@ -752,6 +752,19 @@ class ProjectAnalyzer:
                 if target_matches:
                     build_config["make_targets"] = [t for t in target_matches if not t.startswith(".")]
 
+        meson_path = root / "meson.build"
+        if meson_path.is_file():
+            content = self._read_file_safe(meson_path, root, warnings)
+            if content:
+                files_analyzed.append("meson.build")
+                proj_m = re.search(r"project\s*\(\s*['\"]([^'\"]+)['\"]", content)
+                if proj_m:
+                    build_config["meson_project"] = proj_m.group(1)
+                    self._add_evidence(evidence, "Meson", f"Found project('{proj_m.group(1)}') in meson.build")
+                targets = re.findall(r"executable\s*\(\s*['\"]([^'\"]+)['\"]", content)
+                if targets:
+                    build_config["meson_targets"] = targets
+
     # --------------------------------------------------------------------------
     # Flutter / Dart Manifest Analysis
     # --------------------------------------------------------------------------
@@ -828,7 +841,7 @@ class ProjectAnalyzer:
         evidence: Dict[str, List[str]],
         warnings: List[str],
     ) -> None:
-        """Parses .csproj and .fsproj files safely using ElementTree."""
+        """Parses .csproj, .fsproj, and .sln files safely."""
         for cs_name in [m for m in markers if m.endswith(".csproj") or m.endswith(".fsproj")]:
             cs_path = root / cs_name
             if cs_path.is_file():
@@ -848,6 +861,17 @@ class ProjectAnalyzer:
                                 dependencies.add(f"{inc} ({ver})" if ver else inc)
                     except Exception as e:
                         warnings.append(f"Error parsing .NET project file {cs_name}: {e}")
+
+        # Scan for solution files (.sln)
+        for sln_path in root.glob("*.sln"):
+            if sln_path.is_file():
+                content = self._read_file_safe(sln_path, root, warnings)
+                if content:
+                    files_analyzed.append(sln_path.name)
+                    proj_names = re.findall(r'Project\s*\([^)]+\)\s*=\s*"([^"]+)",\s*"([^"]+)"', content)
+                    if proj_names:
+                        build_config["solution_projects"] = [f"{p[0]} ({p[1]})" for p in proj_names]
+                        self._add_evidence(evidence, ".NET Solution", f"Found {len(proj_names)} project(s) in {sln_path.name}")
 
     # --------------------------------------------------------------------------
     # Docker Manifest Analysis

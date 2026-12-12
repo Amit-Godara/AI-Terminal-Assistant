@@ -537,6 +537,97 @@
    - Total test suite count: **314 collected items**.
    - Full regression outcome: **310 passed, 4 skipped, 3 warnings in 427.70s**. Zero regressions across Phases 1–13.1.
 
+---
+
+## Phase 14: Interactive Terminal Approval & Project Execution Workflow
+- **Date**: 2026-11-26
+- **Status**: Completed
+
+### Completed Work
+1. **Interactive Terminal Copilot (`core/interactive_terminal.py`)**:
+   - Implemented modular Rich-based terminal orchestration classes: `ProjectContextManager`, `TrustedTerminalApproval`, `RecommendationPresenter`, `ExecutionResultPresenter`, and `InteractiveTerminal`.
+   - Updated [`app.py`](file:///d:/AI%20Terminal%20Assistance/app.py) with `--copilot` and `--project <dir>` CLI flags while preserving existing `AITerminalAssistant` and `$ask` workflows.
+2. **Trusted Human Approval Boundary (`TrustedTerminalApproval`)**:
+   - Reads strictly from real interactive terminal `stdin` (`isatty()` verified) via `ProjectExecutionEngine.authorize_preview(preview, user_confirm_callback=...)`.
+   - Fails closed on non-interactive `stdin`, Enter (`""`), invalid input, `"n"`, `"c"`, `EOFError`, and `Ctrl+C` (`KeyboardInterrupt`).
+   - AI-generated text, READMEs, and environment variables can never authorize execution.
+3. **Manual Command Mode & Project Context Management**:
+   - Supports `[e]` Execute with approval, `[s]` Show command only, `[c]` Copy command (portable clipboard without shell calls), and `[n]` Cancel.
+   - Supports `/help`, `/project [path]`, `/projects`, `/status`, `/history`, `/clear`, `/exit`, and `$ask <query>`.
+   - Validates project directories (rejects traversal, protected system paths, external symlinks) and invalidates active previews upon project switching.
+4. **Testing & Verification (`tests/test_interactive_terminal.py`)**:
+   - Implemented 36 unit, security, and end-to-end interactive workflow tests: **35 passed, 1 skipped** (Windows non-admin symlink privilege) in `43.34s`.
+5. **Full Multi-Phase Regression Verification**:
+   - Total test suite count increased from 314 to **350 collected items**.
+   - Full regression outcome: **345 passed, 5 skipped, 3 warnings in 87.38s**. Zero regressions across Phases 1–14.
+
+---
+
+## Phase 15: Shared Local API & Service Architecture
+- **Date**: 2026-11-26
+- **Status**: Completed
+
+### Completed Work
+1. **Shared Service Layer (`services/`)**:
+   - `services/project_service.py`: Reuses `ProjectContextManager` (`ProjectDetector`, `ProjectAnalyzer`) for boundary-checked project detection, analysis, and context switching.
+   - `services/recommendation_service.py`: Reuses `ProjectCommandEngine` for evidence-backed command discovery and recommendation logging.
+   - `services/execution_service.py`: Reuses `ProjectExecutionEngine(require_trusted_callback=True)` for execution preview generation, expiration/cancellation tracking, and strict non-execution over HTTP.
+   - `services/history_service.py`: Reuses `HistoryManager` with active secret/token key stripping.
+2. **Local-Only FastAPI Service (`api/`)**:
+   - `api/main.py`, `api/security.py`, `api/schemas/models.py`, and `api/routes/` (`projects.py`, `recommendations.py`, `execution.py`, `history.py`).
+   - Enforces `127.0.0.1` / `localhost` binding only (`validate_bind_host`), random local session token (`X-Session-Token`), Host header validation, 1 MB request size limit, and `ConfigDict(extra="forbid")` on request models.
+   - HTTP-based approval/execution is disabled (`http_approval_supported=False`); actual command execution remains exclusively gated by Phase 14 interactive terminal approval.
+3. **CLI Integration (`app.py`)**:
+   - Added `--api`, `--port` (default `8765`), and `--host` (localhost only) while preserving all existing CLI, `--copilot`, `--project`, and `$ask` behaviors.
+4. **Testing (`tests/test_api.py`)**:
+   - Implemented 23 API, security, and CLI compatibility tests: **22 passed, 1 skipped** (Windows non-admin symlink privilege) in `46.94s`.
+5. **Full Multi-Phase Regression Verification**:
+   - Total test suite count increased from 350 to **373 collected items**.
+   - Full regression outcome: **367 passed, 6 skipped, 4 warnings in 114.59s**. Zero regressions across Phases 1–15.
+
+---
+
+## Phase 16: VS Code Extension — Project-Aware AI Terminal Copilot
+- **Date**: 2026-11-26
+- **Status**: Completed
+
+### Completed Work
+1. **Extension Project (`vscode-extension/`)**:
+   - Implemented modular TypeScript VS Code extension bundled with `esbuild` (`dist/extension.js`, `22.6 KB`).
+   - Added Activity Bar container (`AI Terminal Assistant`) with `Copilot & Recommendations` WebviewView (`RecommendationViewProvider`) and `Project Intelligence` TreeView (`ProjectTreeProvider`).
+   - Registered all 10 required commands (`connect`, `disconnect`, `checkStatus`, `detectProject`, `analyzeProject`, `ask`, `getRecommendation`, `previewCommand`, `openTerminalCopilot`, `refreshProject`).
+2. **Authentication & Security Controls**:
+   - `SessionService` stores `X-Session-Token` exclusively in VS Code `SecretStorage` (`context.secrets`) and clears it on Disconnect.
+   - `validateLocalApiUrl()` enforces loopback-only hosts (`127.0.0.1`, `localhost`, `::1`).
+   - **Zero Extension-Side Execution**: No `child_process` (`exec`/`spawn`) imports exist anywhere in `src/`, and no HTTP approval (`approved: true`) is ever sent. Execution is launched strictly via VS Code's integrated terminal running `python app.py --copilot --project "<workspace-path>"`.
+3. **Testing & Packaging**:
+   - Extension tests (`npm test`): **8 passed, 0 failed** (`448ms`) covering activation, command registration, loopback validation, `SecretStorage`, API errors (`401`, `ECONNREFUSED`, timeout), multi-root workspaces, previews/cancellations, and static/runtime non-execution checks.
+   - Packaged VSIX (`vsce package --no-dependencies`): `vscode-extension/ai-terminal-assistant-2.0.0.vsix` (`7 files, 11.54 KB`).
+
+---
+
+## Phase 17: Intelligent Debugging & Error Diagnosis Engine
+- **Date**: 2026-11-26
+- **Status**: Completed
+
+### Completed Work
+1. **Debugging Engine (`core/debugging_engine.py`)**:
+   - Implemented deterministic, read-only `DebuggingEngine` with Pydantic models (`DebuggingRequest`, `ErrorContext`, `ErrorClassification`, `DiagnosticEvidence`, `RootCauseHypothesis`, `FixRecommendation`, `DebuggingReport`).
+   - Supports error classification & stack-trace parsing across Python, JavaScript/TypeScript, Java, C/C++, Flutter/Dart, and .NET, plus graceful fallback for unknown/malformed traces.
+   - Collects read-only project evidence via Phase 10/11 while redacting secrets, truncating oversized inputs (`32768` chars default), and flagging prompt-injection/embedded shell commands.
+2. **Service & API Integration (`services/debugging_service.py`, `api/routes/debugging.py`)**:
+   - Added analysis-only endpoints: `POST /api/v1/debugging/analyze`, `GET /api/v1/debugging/{diagnostic_id}`, `GET /api/v1/debugging/history`.
+   - Enforces strict Pydantic validation (`extra="forbid"`), local session token auth, and project-boundary checks.
+3. **CLI & VS Code Extension Integration**:
+   - Added `/debug [error]` and natural-language debugging detection to `core/interactive_terminal.py` with Rich `DiagnosticPresenter`.
+   - Added `AI Terminal: Diagnose Error`, `AI Terminal: Explain Selected Error`, and `AI Terminal: View Diagnostic Report` to `vscode-extension/` without introducing any TypeScript debugging engine or `child_process` calls.
+4. **Testing & Verification**:
+   - Python Phase 17 tests (`test_debugging_engine.py`, `test_debugging_service.py`, `test_debugging_api.py`): **28 passed, 1 skipped** (Windows non-admin symlink privilege) in `17.60s`.
+   - VS Code extension tests (`npm test`): **10 passed, 0 failed** in `396ms`.
+5. **Full Multi-Phase Regression Verification**:
+   - Total Python test suite count increased from 373 to **402 collected items**.
+   - Full regression outcome: **395 passed, 7 skipped, 4 warnings in 102.95s**. Zero regressions across Phases 1–17.
+
 
 
 

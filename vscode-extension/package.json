@@ -1,0 +1,230 @@
+{
+  "name": "ai-terminal-assistant",
+  "displayName": "AI Terminal Assistant",
+  "description": "Local, project-aware AI Terminal Copilot with NLP command discovery, error diagnosis, and human-approved execution.",
+  "version": "2.0.0",
+  "publisher": "ai-terminal-assistant-dev",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "keywords": [
+    "ai",
+    "terminal",
+    "copilot",
+    "cli",
+    "nlp",
+    "powershell",
+    "debugging",
+    "developer-tools"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Amit-Godara/AI-Terminal-Assistant"
+  },
+  "homepage": "https://github.com/Amit-Godara/AI-Terminal-Assistant#readme",
+  "bugs": {
+    "url": "https://github.com/Amit-Godara/AI-Terminal-Assistant/issues"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Programming Languages"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "aiTerminalAssistant",
+          "title": "AI Terminal Assistant",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "aiTerminalAssistant": [
+        {
+          "type": "webview",
+          "id": "aiTerminalAssistant.copilotView",
+          "name": "Copilot & Recommendations"
+        },
+        {
+          "id": "aiTerminalAssistant.projectTreeView",
+          "name": "Project Intelligence"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "aiTerminalAssistant.connect",
+        "title": "AI Terminal: Connect to Local Service",
+        "icon": "$(plug)"
+      },
+      {
+        "command": "aiTerminalAssistant.disconnect",
+        "title": "AI Terminal: Disconnect",
+        "icon": "$(debug-disconnect)"
+      },
+      {
+        "command": "aiTerminalAssistant.checkStatus",
+        "title": "AI Terminal: Check Service Status",
+        "icon": "$(pulse)"
+      },
+      {
+        "command": "aiTerminalAssistant.detectProject",
+        "title": "AI Terminal: Detect Project"
+      },
+      {
+        "command": "aiTerminalAssistant.analyzeProject",
+        "title": "AI Terminal: Analyze Project"
+      },
+      {
+        "command": "aiTerminalAssistant.ask",
+        "title": "AI Terminal: Ask AI Terminal Assistant"
+      },
+      {
+        "command": "aiTerminalAssistant.getRecommendation",
+        "title": "AI Terminal: Get Command Recommendation"
+      },
+      {
+        "command": "aiTerminalAssistant.previewCommand",
+        "title": "AI Terminal: Preview Command"
+      },
+      {
+        "command": "aiTerminalAssistant.openTerminalCopilot",
+        "title": "AI Terminal: Open Terminal Copilot",
+        "icon": "$(terminal)"
+      },
+      {
+        "command": "aiTerminalAssistant.refreshProject",
+        "title": "AI Terminal: Refresh Project",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "aiTerminalAssistant.diagnoseError",
+        "title": "AI Terminal: Diagnose Error",
+        "icon": "$(bug)"
+      },
+      {
+        "command": "aiTerminalAssistant.explainSelectedError",
+        "title": "AI Terminal: Explain Selected Error"
+      },
+      {
+        "command": "aiTerminalAssistant.viewDiagnosticReport",
+        "title": "AI Terminal: View Diagnostic Report"
+      },
+      {
+        "command": "aiTerminalAssistant.startEngine",
+        "title": "AI Terminal: Start Local Engine",
+        "icon": "$(play)"
+      },
+      {
+        "command": "aiTerminalAssistant.stopEngine",
+        "title": "AI Terminal: Stop Local Engine",
+        "icon": "$(debug-stop)"
+      },
+      {
+        "command": "aiTerminalAssistant.restartEngine",
+        "title": "AI Terminal: Restart Local Engine",
+        "icon": "$(debug-restart)"
+      },
+      {
+        "command": "aiTerminalAssistant.checkEngineStatus",
+        "title": "AI Terminal: Check Engine Status"
+      },
+      {
+        "command": "aiTerminalAssistant.viewEngineLogs",
+        "title": "AI Terminal: View Engine Logs",
+        "icon": "$(output)"
+      },
+      {
+        "command": "aiTerminalAssistant.repairEngine",
+        "title": "AI Terminal: Repair Installation"
+      },
+      {
+        "command": "aiTerminalAssistant.uninstallEngine",
+        "title": "AI Terminal: Uninstall Local Engine"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "aiTerminalAssistant.refreshProject",
+          "when": "view == aiTerminalAssistant.projectTreeView",
+          "group": "navigation"
+        },
+        {
+          "command": "aiTerminalAssistant.connect",
+          "when": "view == aiTerminalAssistant.copilotView",
+          "group": "navigation"
+        },
+        {
+          "command": "aiTerminalAssistant.openTerminalCopilot",
+          "when": "view == aiTerminalAssistant.copilotView",
+          "group": "navigation"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "aiTerminalAssistant.detectProject",
+          "group": "aiTerminalAssistant@1"
+        },
+        {
+          "command": "aiTerminalAssistant.openTerminalCopilot",
+          "group": "aiTerminalAssistant@2"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "aiTerminalAssistant.explainSelectedError",
+          "when": "editorHasSelection",
+          "group": "aiTerminalAssistant@1"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "AI Terminal Assistant",
+      "properties": {
+        "aiTerminalAssistant.apiBaseUrl": {
+          "type": "string",
+          "default": "http://127.0.0.1:8765",
+          "description": "Local-only API base URL (must be 127.0.0.1, localhost, or ::1)."
+        },
+        "aiTerminalAssistant.requestTimeoutMs": {
+          "type": "number",
+          "default": 10000,
+          "minimum": 1000,
+          "maximum": 60000,
+          "description": "HTTP request timeout in milliseconds."
+        },
+        "aiTerminalAssistant.pythonPath": {
+          "type": "string",
+          "default": "python",
+          "description": "Fallback Python interpreter command used when running Terminal Copilot from a source checkout."
+        },
+        "aiTerminalAssistant.autoStartEngine": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically verify and start the local AI Terminal Engine when VS Code finishes activating the extension."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "build": "node esbuild.js",
+    "test": "tsc -p tsconfig.test.json && node --test dist-test/test/*.test.js",
+    "package": "vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^2.26.0",
+    "esbuild": "^0.20.0",
+    "typescript": "^5.3.3"
+  }
+}

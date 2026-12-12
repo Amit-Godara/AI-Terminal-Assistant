@@ -28,12 +28,6 @@ from sklearn.metrics import (
 )
 from sklearn.model_selection import train_test_split
 
-# Non-interactive matplotlib backend
-os.environ.setdefault("MPLCONFIGDIR", str(Path(__file__).resolve().parent.parent / "data" / ".mpl_cache"))
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-
 import config
 from core.preprocessor import TextPreprocessor
 from data.validator import validate_dataset
@@ -405,6 +399,11 @@ class IntentClassifier:
 
     def _save_confusion_matrix(self, cm: List[List[int]], classes: List[str]) -> None:
         """Saves confusion matrix visualization to models/confusion_matrix.png."""
+        os.environ.setdefault("MPLCONFIGDIR", str(config.RUNTIME_DATA_DIR / ".mpl_cache"))
+        import matplotlib
+        matplotlib.use("Agg")
+        import matplotlib.pyplot as plt
+
         matrix_path = config.CONFUSION_MATRIX_PATH
         cm_array = np.array(cm)
 

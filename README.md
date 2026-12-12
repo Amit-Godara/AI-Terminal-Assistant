@@ -58,7 +58,29 @@ AI-Terminal-Assistant/
 │   ├── project_detector.py     # Read-only software project & technology detector
 │   ├── project_analyzer.py     # Read-only project intelligence & manifest analyzer
 │   ├── project_command_engine.py # Natural-language project command discovery engine
-│   └── project_execution_engine.py # Approval-gated controlled project execution engine
+│   ├── project_execution_engine.py # Approval-gated controlled project execution engine
+│   └── interactive_terminal.py   # Rich-based interactive copilot & trusted human approval
+│
+├── services/                     # Shared service layer (Phase 15)
+│   ├── __init__.py
+│   ├── project_service.py        # Project detection, analysis & context switching
+│   ├── recommendation_service.py # Command discovery service
+│   ├── execution_service.py      # Execution preview & cancellation (no HTTP execution)
+│   └── history_service.py        # Sanitized audit history service
+│
+├── api/                          # Local-only FastAPI service (Phase 15)
+│   ├── __init__.py
+│   ├── main.py                   # FastAPI app factory & localhost-only Uvicorn runner
+│   ├── security.py               # Bind-host guard, session token, Host & size middleware
+│   ├── schemas/
+│   │   ├── __init__.py
+│   │   └── models.py             # Strict Pydantic request/response schemas
+│   └── routes/
+│       ├── __init__.py
+│       ├── projects.py           # /api/v1/projects/*
+│       ├── recommendations.py    # /api/v1/recommendations
+│       ├── execution.py          # /api/v1/execution/*
+│       └── history.py            # /api/v1/history/*
 │
 ├── utils/
 │   ├── __init__.py
@@ -80,7 +102,9 @@ AI-Terminal-Assistant/
 │   ├── test_project_detector.py # Project detection & technology tests (25 tests)
 │   ├── test_project_analyzer.py # Project intelligence & manifest tests (21 tests)
 │   ├── test_project_command_engine.py # Project command discovery tests (32 tests)
-│   └── test_project_execution_engine.py # Controlled project execution & hardening tests (51 tests)
+│   ├── test_project_execution_engine.py # Controlled project execution & hardening tests (51 tests)
+│   ├── test_interactive_terminal.py     # Interactive copilot & trusted approval tests (36 tests)
+│   └── test_api.py                      # Local-only FastAPI service & security tests (23 tests)
 │
 └── scripts/
     ├── train_model.py          # Model training, evaluation & verification pipeline
@@ -326,6 +350,85 @@ Phase 13 introduces the **Controlled Project Command Execution Engine** (`core/p
 - **Not an OS-Level Sandbox**: `subprocess.run(shell=False)` prevents shell injection, but does not isolate child processes inside an OS container or VM. Approved project-defined scripts (`npm run dev`, `python train.py`) execute local project code and are explicitly flagged with warnings.
 - **Windows Batch Launchers**: `.bat` and `.cmd` files implicitly invoke `cmd.exe` on Windows even under `shell=False` and are therefore rejected by the executable policy.
 
+## Interactive Project Copilot (Phase 14)
+
+### Startup & Usage
+Launch the Phase 14 project-aware interactive terminal copilot:
+```powershell
+python app.py --copilot
+python app.py --project D:\Projects\MyApp
+```
+(Standard `python app.py` and `python app.py --query "..."` remain unchanged for `$ask` PowerShell commands.)
+
+### Supported Copilot Commands
+- `/help`: Display available commands and safety policies.
+- `/project [path]`: Display or switch the active authorized project directory (invalidates any pending preview).
+- `/projects`: Discover nearby project directories within a bounded scope.
+- `/status`: Display active project, detected stack, and interactive `stdin` status.
+- `/history`: Display past recommendations and executions.
+- `/clear`: Clear the terminal display without deleting history.
+- `/exit`: Exit cleanly.
+- `$ask <query>`: Run the legacy PowerShell assistant workflow.
+
+### Trusted Approval & Manual Mode
+- **Manual Mode**: After a recommendation, users can choose `[s]` Show command or `[c]` Copy command without creating an approval token or executing anything.
+- **Trusted Human Approval**: Choosing `[e]` generates a bound `ExecutionPreview` and invokes `TrustedTerminalApproval.confirm()`, which verifies `stdin.isatty()`, displays the exact command/arguments/working directory/risk, and defaults to rejection on Enter, invalid input, or `Ctrl+C`. Non-interactive `stdin` always fails closed.
+
+## Shared Local API Service (Phase 15)
+
+### Startup & Shutdown
+Launch the local-only FastAPI service (bound strictly to `127.0.0.1`):
+```powershell
+python app.py --api
+python app.py --api --port 8765
+```
+On startup, the server prints the local OpenAPI docs URL (`http://127.0.0.1:8765/docs`) and a random `X-Session-Token`. Press `Ctrl+C` in the terminal to shut down cleanly.
+
+### API Endpoints
+- `GET /api/v1/health`: Service health & local-binding status.
+- `POST /api/v1/projects/detect`: Detect technologies for a validated project path.
+- `POST /api/v1/projects/analyze`: Perform deep read-only project intelligence analysis.
+- `GET /api/v1/projects/current`: Inspect the currently active project.
+- `POST /api/v1/projects/switch`: Switch active project (invalidates pending previews).
+- `POST /api/v1/recommendations`: Generate evidence-backed command recommendations (`execution_allowed: false`).
+- `POST /api/v1/execution/preview`: Prepare a bound execution preview (never executes).
+- `GET /api/v1/execution/{preview_id}`: Inspect preview status.
+- `POST /api/v1/execution/{preview_id}/cancel`: Cancel a pending preview.
+- `GET /api/v1/history` & `GET /api/v1/history/{execution_id}`: Retrieve sanitized audit records.
+
+### Security Guarantees & Limitations
+- **No HTTP Approval or Execution**: There is no `/execute` or `/approve` HTTP endpoint; `StrictRequestModel` (`extra="forbid"`) rejects forged `approved: true` fields. Actual execution requires the interactive terminal approval boundary.
+- **Localhost Only**: Non-localhost bind hosts (`0.0.0.0`, LAN IPs) and non-localhost `Host` headers are rejected, and all protected routes require the per-session `X-Session-Token`.
+
+## VS Code Extension (Phase 16)
+
+A dedicated VS Code extension (`vscode-extension/`) connects to the local Phase 15 FastAPI service (`http://127.0.0.1:8765`) without duplicating Python intelligence or introducing extension-side command execution.
+
+### Build, Test & Package
+```powershell
+cd vscode-extension
+npm install
+npm run compile
+npm run build
+npm test
+npm run package   # Produces ai-terminal-assistant-2.0.0.vsix
+```
+
+### Usage & Security Boundaries
+- **Authentication**: Run **AI Terminal: Connect to Local Service** and paste the `X-Session-Token` printed by `python app.py --api`. Stored exclusively in VS Code `SecretStorage`.
+- **Trusted Execution Boundary**: The extension never invokes `child_process` or sends `approved: true` over HTTP. Clicking **AI Terminal: Open Terminal Copilot** opens VS Code's integrated terminal and runs `python app.py --copilot --project "<workspace-path>"` so Phase 14's trusted human approval workflow remains authoritative.
+- **Known Limitations**: Requires the local Python backend (`python app.py --api`) to be running; live VS Code Extension Host UI screenshots/interactive testing require opening the `.vsix` inside VS Code Desktop.
+
+## Intelligent Debugging & Error Diagnosis (Phase 17)
+
+Phase 17 adds read-only error classification, stack-trace parsing, project-aware evidence collection, ranked root-cause hypotheses, and structured fix recommendations (`core/debugging_engine.py`, `services/debugging_service.py`, `api/routes/debugging.py`).
+
+- **Supported Ecosystems**: Python, JavaScript/TypeScript, Java, C/C++, Flutter/Dart, and .NET.
+- **CLI Usage**: Use `/debug <error>` or ask *"Explain this error: ..."* inside `python app.py --copilot`.
+- **API Endpoints**: `POST /api/v1/debugging/analyze`, `GET /api/v1/debugging/{diagnostic_id}`, `GET /api/v1/debugging/history`.
+- **VS Code Commands**: **AI Terminal: Diagnose Error**, **AI Terminal: Explain Selected Error**, and **AI Terminal: View Diagnostic Report**.
+- **Security Restrictions**: Analysis-only; never edits source files, never auto-installs dependencies, redacts secrets, and never executes embedded commands.
+
 ## Quickstart & Execution
 
 ### 1. Activate the Python Environment
@@ -347,7 +450,7 @@ python app.py --query "check python version"
 python app.py --query "list all files"
 ```
 
-### 4. Run the Complete Test Suite (310 Passed, 4 Skipped Across All 13 Phases)
+### 4. Run the Complete Test Suite (395 Passed, 7 Skipped Across All 17 Phases)
 ```powershell
 python -m pytest tests/ -v
 ```
@@ -368,7 +471,7 @@ Comprehensive technical and presentation deliverables are available in the proje
 - [`FINAL_PROJECT_REPORT.md`](file:///d:/AI%20Terminal%20Assistance/FINAL_PROJECT_REPORT.md): Complete 23-section technical report with Mermaid architecture diagrams, NLP algorithms, and experimental results.
 - [`PRESENTATION_GUIDE.md`](file:///d:/AI%20Terminal%20Assistance/PRESENTATION_GUIDE.md): 12-slide presentation structure with slide bullet points, suggested graphics, and detailed speaker notes.
 - [`LIVE_DEMO_GUIDE.md`](file:///d:/AI%20Terminal%20Assistance/LIVE_DEMO_GUIDE.md): Step-by-step 9-part live demonstration script with exact commands and expected terminal cards.
-- [`DEVELOPMENT_LOG.md`](file:///d:/AI%20Terminal%20Assistance/DEVELOPMENT_LOG.md): Chronological engineering log across all 13 development phases.
+- [`DEVELOPMENT_LOG.md`](file:///d:/AI%20Terminal%20Assistance/DEVELOPMENT_LOG.md): Chronological engineering log across all 17 development phases.
 
 ## Security & Operational Limitations
 

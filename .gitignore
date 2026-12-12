@@ -46,3 +46,19 @@ htmlcov/
 Thumbs.db
 Desktop.ini
 .DS_Store
+
+# Node.js / VS Code extension dependencies
+node_modules/
+**/node_modules/
+
+# VS Code extension generated output
+vscode-extension/out/
+vscode-extension/dist-test/
+vscode-extension/*.vsix
+
+# PyInstaller generated output
+build-backend/
+dist-backend/
+
+# Generated Python packaging artifacts
+*.spec.bak
